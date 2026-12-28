@@ -39,10 +39,7 @@ export default function CreateMachine() {
     return (
         <>
             <Header title="Create Machine">
-                <Button
-                    onClick={createMachine}
-                    disabled={!machineName.trim()}
-                >
+                <Button onClick={createMachine} disabled={!machineName.trim()}>
                     Save
                 </Button>
             </Header>

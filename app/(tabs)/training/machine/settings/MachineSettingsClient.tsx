@@ -128,8 +128,8 @@ export default function MachineSettingsClient() {
                             color="text.secondary"
                             sx={{ px: 0.5 }}
                         >
-                            Übernimmt Name und Bild aus einem Preset –
-                            bisherige Trainingsdaten bleiben unverändert.
+                            Übernimmt Name und Bild aus einem Preset – bisherige
+                            Trainingsdaten bleiben unverändert.
                         </Typography>
                     </Stack>
 

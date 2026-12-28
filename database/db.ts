@@ -1,7 +1,4 @@
-import {
-    EXERCISE_PRESETS,
-    normalizeSearchText,
-} from '@/lib/exercisePresets';
+import { EXERCISE_PRESETS, normalizeSearchText } from '@/lib/exercisePresets';
 import Dexie, { type EntityTable } from 'dexie';
 
 // INCREMENT AFTER EVERY SCHEMA CHANGE

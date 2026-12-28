@@ -122,10 +122,7 @@ export default function ExercisePresetPicker({
                         {filteredPresets.map((preset) => {
                             const isSelected = preset.id === selectedPresetId;
                             return (
-                                <Stack
-                                    key={preset.id}
-                                    sx={{ aspectRatio: 1 }}
-                                >
+                                <Stack key={preset.id} sx={{ aspectRatio: 1 }}>
                                     <ImageListItem
                                         component="button"
                                         type="button"
@@ -174,8 +171,7 @@ export default function ExercisePresetPicker({
                                                     position: 'absolute',
                                                     top: 8,
                                                     right: 8,
-                                                    bgcolor:
-                                                        'background.paper',
+                                                    bgcolor: 'background.paper',
                                                     borderRadius: '50%',
                                                     display: 'flex',
                                                     p: 0.25,

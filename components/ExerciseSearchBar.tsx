@@ -76,9 +76,10 @@ export default function ExerciseSearchBar({
                         },
                     }}
                     sx={{
-                        '& input[type="search"]::-webkit-search-cancel-button': {
-                            display: 'none',
-                        },
+                        '& input[type="search"]::-webkit-search-cancel-button':
+                            {
+                                display: 'none',
+                            },
                     }}
                 />
 
