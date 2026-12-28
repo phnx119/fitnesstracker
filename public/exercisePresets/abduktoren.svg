@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-abduktoren" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0d1d17"/>
+      <stop offset="100%" stop-color="#08110e"/>
+    </radialGradient>
+    <radialGradient id="glow-abduktoren" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-abduktoren" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="metal-abduktoren" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-abduktoren" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-abduktoren" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-abduktoren)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-abduktoren)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BEINE</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Seated Machine Front View -->
+      <rect x="202" y="182" width="108" height="106" rx="12" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <rect x="212" y="286" width="88" height="18" rx="7" fill="#475569"/>
+      <rect x="249" y="304" width="14" height="76" fill="#334155"/>
+      <!-- Outer Thigh Pads -->
+      <rect x="148" y="266" width="18" height="44" rx="7" fill="#10b981"/>
+      <rect x="346" y="266" width="18" height="44" rx="7" fill="#10b981"/>
+      <!-- Athlete Front View -->
+      <circle cx="256" cy="154" r="19" fill="#cbd5e1"/>
+      <path d="M230 184 L282 184 L276 274 L236 274 Z" fill="#e2e8f0"/>
+      <!-- Legs pushing outward -->
+      <path d="M240 276 L174 288 L178 368" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M272 276 L338 288 L334 368" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="198" cy="286" rx="20" ry="12" transform="rotate(-12 198 286)" fill="#10b981" fill-opacity="0.65" filter="url(#softGlow-abduktoren)"/>
+      <ellipse cx="314" cy="286" rx="20" ry="12" transform="rotate(12 314 286)" fill="#10b981" fill-opacity="0.65" filter="url(#softGlow-abduktoren)"/>
+      <!-- Outward Arrows -->
+      <g stroke="#6ee7b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="140" y1="288" x2="92" y2="288"/>
+      <polyline points="101.5,282.5 92,288 101.5,293.5"/>
+    </g>
+      <g stroke="#6ee7b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="372" y1="288" x2="420" y2="288"/>
+      <polyline points="410.5,293.5 420,288 410.5,282.5"/>
+    </g>
+    
+</svg>

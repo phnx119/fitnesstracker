@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-kurzhantel-schulterdruecken" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1e170e"/>
+      <stop offset="100%" stop-color="#110d09"/>
+    </radialGradient>
+    <radialGradient id="glow-kurzhantel-schulterdruecken" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-kurzhantel-schulterdruecken" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="metal-kurzhantel-schulterdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-kurzhantel-schulterdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-kurzhantel-schulterdruecken" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-kurzhantel-schulterdruecken)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-kurzhantel-schulterdruecken)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="125" height="30" rx="15" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="62.5" y="20" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">SCHULTERN</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Upright Bench -->
+      <rect x="234" y="190" width="44" height="110" rx="8" fill="#475569"/>
+      <rect x="210" y="294" width="92" height="18" rx="7" fill="#475569"/>
+      <rect x="249" y="312" width="14" height="68" fill="#334155"/>
+      <!-- Athlete seated -->
+      <circle cx="256" cy="166" r="19" fill="#cbd5e1"/>
+      <path d="M226 196 L286 196 L276 286 L236 286 Z" fill="#e2e8f0"/>
+      <path d="M240 288 L224 372 M272 288 L288 372" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round"/>
+      <ellipse cx="222" cy="200" rx="16" ry="14" transform="rotate(0 222 200)" fill="#f59e0b" fill-opacity="0.65" filter="url(#softGlow-kurzhantel-schulterdruecken)"/>
+      <ellipse cx="290" cy="200" rx="16" ry="14" transform="rotate(0 290 200)" fill="#f59e0b" fill-opacity="0.65" filter="url(#softGlow-kurzhantel-schulterdruecken)"/>
+      <!-- Arms pressing dumbbells -->
+      <path d="M224 200 L186 174 L192 126" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M288 200 L326 174 L320 126" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(192, 118) rotate(0)">
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-24" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="15" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#f59e0b" stroke-width="2"/>
+    </g>
+      <g transform="translate(320, 118) rotate(0)">
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-24" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="15" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#f59e0b" stroke-width="2"/>
+    </g>
+      <g stroke="#fcd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="152" y1="168" x2="152" y2="112"/>
+      <polyline points="157.5,121.5 152,112 146.5,121.5"/>
+    </g>
+      <g stroke="#fcd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="360" y1="168" x2="360" y2="112"/>
+      <polyline points="365.5,121.5 360,112 354.5,121.5"/>
+    </g>
+    
+</svg>

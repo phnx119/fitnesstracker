@@ -45,8 +45,10 @@ const MachineItem = React.memo(function MachineItem({
             >
                 <BlobImage
                     blob={item.imageBlob}
+                    src={item.imageUrl}
+                    alt={item.name}
                     cacheKey={`machine-${item.id}`}
-                    priority={isAboveFold}
+                    priority={index < 2}
                 />
 
                 {isSelected && (

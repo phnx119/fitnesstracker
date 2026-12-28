@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-klimmzuege" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0f1924"/>
+      <stop offset="100%" stop-color="#0a0f17"/>
+    </radialGradient>
+    <radialGradient id="glow-klimmzuege" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-klimmzuege" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="metal-klimmzuege" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-klimmzuege" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-klimmzuege" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-klimmzuege)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-klimmzuege)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="92" height="30" rx="15" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="46" y="20" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">RÜCKEN</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Pull-up Bar Frame -->
+      <path d="M116 380 L116 112 L396 112 L396 380" stroke="#64748b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="116" y1="112" x2="396" y2="112" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+      <!-- Athlete hanging/pulling -->
+      <circle cx="256" cy="148" r="19" fill="#cbd5e1"/>
+      <path d="M226 178 L286 178 L274 260 L238 260 Z" fill="#e2e8f0"/>
+      <path d="M244 262 L240 326 L262 346 M268 262 L272 326 L250 346" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Lat Glow -->
+      <ellipse cx="232" cy="208" rx="16" ry="24" transform="rotate(-14 232 208)" fill="#38bdf8" fill-opacity="0.65" filter="url(#softGlow-klimmzuege)"/>
+      <ellipse cx="280" cy="208" rx="16" ry="24" transform="rotate(14 280 208)" fill="#38bdf8" fill-opacity="0.65" filter="url(#softGlow-klimmzuege)"/>
+      <!-- Arms gripping bar -->
+      <path d="M228 182 L190 158 L194 114" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M284 182 L322 158 L318 114" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <g stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="356" y1="236" x2="356" y2="166"/>
+      <polyline points="361.5,175.5 356,166 350.5,175.5"/>
+    </g>
+    
+</svg>

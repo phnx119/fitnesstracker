@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-bulgarian-split-squats" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0d1d17"/>
+      <stop offset="100%" stop-color="#08110e"/>
+    </radialGradient>
+    <radialGradient id="glow-bulgarian-split-squats" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-bulgarian-split-squats" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="metal-bulgarian-split-squats" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-bulgarian-split-squats" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-bulgarian-split-squats" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-bulgarian-split-squats)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-bulgarian-split-squats)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BEINE</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Rear Bench -->
+      <rect x="304" y="294" width="96" height="20" rx="8" fill="#475569"/>
+      <rect x="322" y="314" width="14" height="66" fill="#334155"/>
+      <rect x="372" y="314" width="14" height="66" fill="#334155"/>
+      <!-- Athlete -->
+      <circle cx="222" cy="134" r="19" fill="#cbd5e1"/>
+      <path d="M222 162 L228 244" stroke="#e2e8f0" stroke-width="23" stroke-linecap="round"/>
+      <!-- Front leg squatting -->
+      <path d="M228 248 L158 286 L162 372" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Rear foot elevated on bench -->
+      <path d="M230 248 L272 316 L328 292" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="192" cy="268" rx="28" ry="15" transform="rotate(-24 192 268)" fill="#10b981" fill-opacity="0.65" filter="url(#softGlow-bulgarian-split-squats)"/>
+      <!-- Dumbbell -->
+      <path d="M222 178 L216 256" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/>
+      <g transform="translate(216, 264) rotate(0)">
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-24" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#10b981" stroke-width="2"/>
+      <rect x="15" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#10b981" stroke-width="2"/>
+    </g>
+      <g stroke="#6ee7b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="132" y1="214" x2="132" y2="154"/>
+      <polyline points="137.5,163.5 132,154 126.5,163.5"/>
+    </g>
+    
+</svg>

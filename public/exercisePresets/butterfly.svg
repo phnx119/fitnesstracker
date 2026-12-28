@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-butterfly" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1d1216"/>
+      <stop offset="100%" stop-color="#0f0b0e"/>
+    </radialGradient>
+    <radialGradient id="glow-butterfly" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#ff5a5f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff5a5f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-butterfly" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a7a"/>
+      <stop offset="100%" stop-color="#ff5a5f"/>
+    </linearGradient>
+    <linearGradient id="metal-butterfly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-butterfly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-butterfly" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-butterfly)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-butterfly)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#ff5a5f" fill-opacity="0.16" stroke="#ff5a5f" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#ff8a7a" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BRUST</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Central Pec Deck Column (front view) -->
+      <rect x="242" y="106" width="28" height="274" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <rect x="148" y="114" width="216" height="14" rx="5" fill="#334155"/>
+      <!-- Curved Butterfly Arms -->
+      <path d="M160 128 L160 226 L186 226" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M352 128 L352 226 L326 226" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="180" y="198" width="12" height="54" rx="5" fill="#ff5a5f"/>
+      <rect x="320" y="198" width="12" height="54" rx="5" fill="#ff5a5f"/>
+      <!-- Seat -->
+      <rect x="206" y="294" width="100" height="18" rx="7" fill="#475569"/>
+      <!-- Athlete front view -->
+      <circle cx="256" cy="172" r="20" fill="#cbd5e1"/>
+      <path d="M224 214 Q256 202 288 214 L280 286 L232 286 Z" fill="#e2e8f0"/>
+      <path d="M236 288 L224 368 M276 288 L288 368" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round"/>
+      <ellipse cx="256" cy="232" rx="28" ry="16" transform="rotate(0 256 232)" fill="#ff5a5f" fill-opacity="0.65" filter="url(#softGlow-butterfly)"/>
+      <!-- Arms on pads -->
+      <path d="M224 218 L184 224 L186 202" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M288 218 L328 224 L326 202" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Inward Arrows -->
+      <g stroke="#ff8a7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+      <path d="M152 268 Q192 292 228 274"/>
+      <polyline points="221.8,281.9 228,274 218.1,272.6"/>
+    </g>
+      <g stroke="#ff8a7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+      <path d="M360 268 Q320 292 284 274"/>
+      <polyline points="293.9,272.6 284,274 290.2,281.9"/>
+    </g>
+    
+</svg>

@@ -1,7 +1,11 @@
+import {
+    EXERCISE_PRESETS,
+    normalizeSearchText,
+} from '@/lib/exercisePresets';
 import Dexie, { type EntityTable } from 'dexie';
 
 // INCREMENT AFTER EVERY SCHEMA CHANGE
-const version = 15;
+const version = 16;
 
 // tableName: { rowName: defaultValue as type }
 // id is added automatically
@@ -18,6 +22,8 @@ const schemaDefinition = {
     Machine: {
         name: { default: 'Mausmaschine' as string, index: true },
         imageBlob: { default: undefined as Blob | undefined, index: false },
+        imageUrl: { default: undefined as string | undefined, index: false },
+        presetId: { default: undefined as string | undefined, index: false },
     },
     WorkoutPlan: {
         name: { default: 'Mausplan' as string, index: false },
@@ -93,7 +99,40 @@ class FitnessDatabase extends Dexie {
             storesConfig[tableName] = '++id' + indexes;
         }
 
-        this.version(version).stores(storesConfig);
+        this.version(version)
+            .stores(storesConfig)
+            .upgrade(async (tx) => {
+                const machineTable = tx.table('Machine');
+                const existingMachines = (await machineTable.toArray()) as {
+                    name?: string;
+                    presetId?: string;
+                }[];
+                const existingPresetIds = new Set(
+                    existingMachines
+                        .map((m) => m.presetId)
+                        .filter((id): id is string => Boolean(id)),
+                );
+                const existingNames = new Set(
+                    existingMachines
+                        .map((m) => normalizeSearchText(m.name ?? ''))
+                        .filter(Boolean),
+                );
+
+                const presetsToAdd = EXERCISE_PRESETS.filter(
+                    (preset) =>
+                        !existingPresetIds.has(preset.id) &&
+                        !existingNames.has(normalizeSearchText(preset.name)),
+                ).map((preset) => ({
+                    name: preset.name,
+                    imageBlob: undefined,
+                    imageUrl: preset.image,
+                    presetId: preset.id,
+                }));
+
+                if (presetsToAdd.length > 0) {
+                    await machineTable.bulkAdd(presetsToAdd);
+                }
+            });
 
         this.on('populate', (tx) => {
             tx.table('Settings').add({
@@ -103,6 +142,15 @@ class FitnessDatabase extends Dexie {
                 landingPage: '/training/plans',
                 theme: 'defaultMui',
             });
+
+            tx.table('Machine').bulkAdd(
+                EXERCISE_PRESETS.map((preset) => ({
+                    name: preset.name,
+                    imageBlob: undefined,
+                    imageUrl: preset.image,
+                    presetId: preset.id,
+                })),
+            );
         });
     }
 }

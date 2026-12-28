@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-latzug" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0f1924"/>
+      <stop offset="100%" stop-color="#0a0f17"/>
+    </radialGradient>
+    <radialGradient id="glow-latzug" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-latzug" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="metal-latzug" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-latzug" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-latzug" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-latzug)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-latzug)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="92" height="30" rx="15" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="46" y="20" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">RÜCKEN</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Lat Pulldown Tower -->
+      <rect x="130" y="96" width="16" height="284" rx="4" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <rect x="130" y="96" width="164" height="14" rx="4" fill="#334155"/>
+      <g><rect x="86" y="214" width="44" height="110" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/><rect x="91" y="220" width="34" height="11" rx="2" fill="#475569"/><rect x="91" y="236" width="34" height="11" rx="2" fill="#475569"/><rect x="91" y="252" width="34" height="11" rx="2" fill="#475569"/><rect x="91" y="268" width="34" height="11" rx="2" fill="#475569"/><rect x="91" y="284" width="34" height="11" rx="2" fill="#475569"/><rect x="91" y="300" width="34" height="11" rx="2" fill="#475569"/></g>
+      <!-- Pulley & Cable -->
+      <circle cx="276" cy="112" r="10" fill="#475569" stroke="#94a3b8" stroke-width="2.5"/>
+      <line x1="276" y1="122" x2="276" y2="178" stroke="#38bdf8" stroke-width="3.5"/>
+      <!-- Wide Lat Bar -->
+      <path d="M188 190 L216 178 L336 178 L364 190" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Seat & Knee Pad -->
+      <rect x="234" y="294" width="84" height="18" rx="7" fill="#475569"/>
+      <rect x="268" y="312" width="14" height="68" rx="3" fill="#334155"/>
+      <!-- Athlete seated front/3-4 -->
+      <circle cx="276" cy="204" r="18" fill="#cbd5e1"/>
+      <path d="M250 230 L302 230 L292 292 L260 292 Z" fill="#e2e8f0"/>
+      <path d="M264 294 L256 372 M288 294 L296 372" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round"/>
+      <!-- Lats highlight -->
+      <ellipse cx="254" cy="254" rx="14" ry="22" transform="rotate(-12 254 254)" fill="#38bdf8" fill-opacity="0.65" filter="url(#softGlow-latzug)"/>
+      <ellipse cx="298" cy="254" rx="14" ry="22" transform="rotate(12 298 254)" fill="#38bdf8" fill-opacity="0.65" filter="url(#softGlow-latzug)"/>
+      <!-- Arms pulling bar -->
+      <path d="M252 234 L218 214 L204 186" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M300 234 L334 214 L348 186" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <g stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="390" y1="174" x2="390" y2="240"/>
+      <polyline points="384.5,230.5 390,240 395.5,230.5"/>
+    </g>
+    
+</svg>

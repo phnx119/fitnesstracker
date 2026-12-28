@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-kreuzheben" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0f1924"/>
+      <stop offset="100%" stop-color="#0a0f17"/>
+    </radialGradient>
+    <radialGradient id="glow-kreuzheben" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-kreuzheben" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="metal-kreuzheben" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-kreuzheben" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-kreuzheben" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-kreuzheben)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-kreuzheben)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="92" height="30" rx="15" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="46" y="20" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">RÜCKEN</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Athlete in deadlift pull -->
+      <circle cx="212" cy="144" r="19" fill="#cbd5e1"/>
+      <path d="M224 166 L282 238" stroke="#e2e8f0" stroke-width="24" stroke-linecap="round"/>
+      <path d="M282 242 L248 306 L256 370" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Back & posterior chain highlight -->
+      <ellipse cx="254" cy="198" rx="26" ry="16" transform="rotate(48 254 198)" fill="#38bdf8" fill-opacity="0.65" filter="url(#softGlow-kreuzheben)"/>
+      <!-- Straight arms holding barbell -->
+      <path d="M236 184 L224 260 L224 328" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round"/>
+      <!-- Heavy Barbell -->
+      <line x1="168" y1="336" x2="280" y2="336" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+      <g>
+      <circle cx="224" cy="336" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="3.5"/>
+      <circle cx="224" cy="336" r="21" fill="none" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2.5"/>
+      <circle cx="224" cy="336" r="5" fill="#cbd5e1"/>
+    </g>
+      <g stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="336" y1="268" x2="336" y2="182"/>
+      <polyline points="341.5,191.5 336,182 330.5,191.5"/>
+    </g>
+    
+</svg>

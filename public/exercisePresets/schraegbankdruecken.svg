@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-schraegbankdruecken" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1d1216"/>
+      <stop offset="100%" stop-color="#0f0b0e"/>
+    </radialGradient>
+    <radialGradient id="glow-schraegbankdruecken" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#ff5a5f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff5a5f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-schraegbankdruecken" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a7a"/>
+      <stop offset="100%" stop-color="#ff5a5f"/>
+    </linearGradient>
+    <linearGradient id="metal-schraegbankdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-schraegbankdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-schraegbankdruecken" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-schraegbankdruecken)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-schraegbankdruecken)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#ff5a5f" fill-opacity="0.16" stroke="#ff5a5f" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#ff8a7a" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BRUST</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Incline Bench -->
+      <path d="M150 220 L256 306 L338 306" stroke="#475569" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="178" y1="248" x2="154" y2="380" stroke="#334155" stroke-width="13" stroke-linecap="round"/>
+      <line x1="316" y1="314" x2="316" y2="380" stroke="#334155" stroke-width="13" stroke-linecap="round"/>
+      <!-- Athlete reclined -->
+      <circle cx="164" cy="196" r="18" fill="#cbd5e1"/>
+      <path d="M180 218 L256 286" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round"/>
+      <path d="M258 292 L336 296 L356 368" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Upper Chest glow -->
+      <ellipse cx="204" cy="232" rx="20" ry="13" transform="rotate(38 204 232)" fill="#ff5a5f" fill-opacity="0.65" filter="url(#softGlow-schraegbankdruecken)"/>
+      <!-- Arms pushing barbell up -->
+      <path d="M204 232 L222 184 L222 136" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Barbell -->
+      <line x1="172" y1="130" x2="272" y2="130" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+      <g>
+      <circle cx="222" cy="130" r="28" fill="#1e293b" stroke="#94a3b8" stroke-width="3.5"/>
+      <circle cx="222" cy="130" r="15" fill="none" stroke="#ff5a5f" stroke-opacity="0.7" stroke-width="2.5"/>
+      <circle cx="222" cy="130" r="5" fill="#cbd5e1"/>
+    </g>
+      <g stroke="#ff8a7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="280" y1="176" x2="280" y2="126"/>
+      <polyline points="285.5,135.5 280,126 274.5,135.5"/>
+    </g>
+    
+</svg>

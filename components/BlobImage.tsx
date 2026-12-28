@@ -79,6 +79,8 @@ export function invalidateBlobUrl(cacheKey: string | number) {
 
 export interface BlobImageProps extends Omit<BoxProps<'img'>, 'src'> {
     blob: Blob | undefined | null;
+    src?: string | null;
+    alt?: string;
     cacheKey?: string | number;
     aspectRatio?: string | number;
     priority?: boolean;
@@ -86,6 +88,8 @@ export interface BlobImageProps extends Omit<BoxProps<'img'>, 'src'> {
 
 export const BlobImage = React.memo(function BlobImage({
     blob,
+    src,
+    alt = '',
     cacheKey,
     aspectRatio = 1,
     priority = false,
@@ -97,7 +101,9 @@ export const BlobImage = React.memo(function BlobImage({
         [blob, cacheKey],
     );
 
-    if (!blob) {
+    const resolvedSrc = previewUri || src || null;
+
+    if (!blob && !src) {
         return (
             <Box
                 sx={{
@@ -117,7 +123,7 @@ export const BlobImage = React.memo(function BlobImage({
         );
     }
 
-    if (!previewUri) {
+    if (!resolvedSrc) {
         return (
             <Skeleton
                 variant="rounded"
@@ -135,10 +141,11 @@ export const BlobImage = React.memo(function BlobImage({
     return (
         <Box
             component="img"
-            src={previewUri}
+            src={resolvedSrc}
+            alt={alt}
             decoding="async"
             loading={priority ? 'eager' : 'lazy'}
-            fetchPriority={priority ? 'high' : 'auto'}
+            {...(priority ? { fetchPriority: 'high' as const } : {})}
             sx={{
                 width: '100%',
                 height: '100%',

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-kurzhantel-bankdruecken" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1d1216"/>
+      <stop offset="100%" stop-color="#0f0b0e"/>
+    </radialGradient>
+    <radialGradient id="glow-kurzhantel-bankdruecken" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#ff5a5f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff5a5f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-kurzhantel-bankdruecken" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a7a"/>
+      <stop offset="100%" stop-color="#ff5a5f"/>
+    </linearGradient>
+    <linearGradient id="metal-kurzhantel-bankdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-kurzhantel-bankdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-kurzhantel-bankdruecken" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-kurzhantel-bankdruecken)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-kurzhantel-bankdruecken)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#ff5a5f" fill-opacity="0.16" stroke="#ff5a5f" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#ff8a7a" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BRUST</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Bench -->
+      <rect x="122" y="294" width="218" height="20" rx="8" fill="#475569" stroke="#64748b" stroke-width="2"/>
+      <rect x="160" y="314" width="14" height="66" rx="3" fill="#334155"/>
+      <rect x="302" y="314" width="14" height="66" rx="3" fill="#334155"/>
+      <!-- Athlete lying -->
+      <circle cx="148" cy="276" r="18" fill="#cbd5e1"/>
+      <path d="M168 282 L282 282" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round"/>
+      <path d="M282 284 L336 292 L354 368" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="210" cy="274" rx="24" ry="12" transform="rotate(0 210 274)" fill="#ff5a5f" fill-opacity="0.65" filter="url(#softGlow-kurzhantel-bankdruecken)"/>
+      <!-- Back arm + dumbbell -->
+      <path d="M202 276 L186 226 L186 180" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(186, 172) rotate(0)">
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-24" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#ff8a7a" stroke-width="2"/>
+      <rect x="15" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#ff8a7a" stroke-width="2"/>
+    </g>
+      <!-- Front arm + dumbbell -->
+      <path d="M214 278 L234 226 L234 176" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(234, 168) rotate(0)">
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-24" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#ff5a5f" stroke-width="2"/>
+      <rect x="15" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#ff5a5f" stroke-width="2"/>
+    </g>
+      <g stroke="#ff8a7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <line x1="210" y1="136" x2="210" y2="96"/>
+      <polyline points="215.5,105.5 210,96 204.5,105.5"/>
+    </g>
+    
+</svg>

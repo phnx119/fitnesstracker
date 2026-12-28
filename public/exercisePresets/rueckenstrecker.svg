@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-rueckenstrecker" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0f1924"/>
+      <stop offset="100%" stop-color="#0a0f17"/>
+    </radialGradient>
+    <radialGradient id="glow-rueckenstrecker" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-rueckenstrecker" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="metal-rueckenstrecker" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-rueckenstrecker" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-rueckenstrecker" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-rueckenstrecker)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-rueckenstrecker)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="92" height="30" rx="15" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="46" y="20" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">RÜCKEN</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- 45-deg Hyperextension Bench -->
+      <line x1="146" y1="376" x2="344" y2="376" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+      <line x1="200" y1="372" x2="278" y2="256" stroke="#64748b" stroke-width="12" stroke-linecap="round"/>
+      <line x1="278" y1="256" x2="314" y2="372" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+      <rect x="252" y="236" width="44" height="22" rx="9" transform="rotate(-32 274 247)" fill="#475569"/>
+      <circle cx="172" cy="348" r="14" fill="#475569" stroke="#64748b" stroke-width="2"/>
+      <!-- Athlete extending back -->
+      <path d="M180 342 L262 260" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round"/>
+      <path d="M266 254 L334 196" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round"/>
+      <circle cx="354" cy="176" r="18" fill="#cbd5e1"/>
+      <path d="M312 216 L326 246 L296 250" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Lower back highlight -->
+      <ellipse cx="282" cy="240" rx="22" ry="14" transform="rotate(-38 282 240)" fill="#38bdf8" fill-opacity="0.65" filter="url(#softGlow-rueckenstrecker)"/>
+      <g stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+      <path d="M364 252 Q382 212 368 176"/>
+      <polyline points="375.7,182.4 368,176 366.3,185.8"/>
+    </g>
+    
+</svg>

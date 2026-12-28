@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-rumaenisches-kreuzheben" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0d1d17"/>
+      <stop offset="100%" stop-color="#08110e"/>
+    </radialGradient>
+    <radialGradient id="glow-rumaenisches-kreuzheben" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-rumaenisches-kreuzheben" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="metal-rumaenisches-kreuzheben" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-rumaenisches-kreuzheben" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-rumaenisches-kreuzheben" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-rumaenisches-kreuzheben)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-rumaenisches-kreuzheben)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BEINE</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Athlete Hip Hinge RDL -->
+      <circle cx="164" cy="176" r="18" fill="#cbd5e1"/>
+      <path d="M184 188 L286 218" stroke="#e2e8f0" stroke-width="23" stroke-linecap="round"/>
+      <!-- Nearly straight legs -->
+      <path d="M286 222 L272 298 L280 372" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Hamstring & Glute Glow -->
+      <ellipse cx="286" cy="256" rx="16" ry="30" transform="rotate(12 286 256)" fill="#10b981" fill-opacity="0.65" filter="url(#softGlow-rumaenisches-kreuzheben)"/>
+      <!-- Arms straight down holding barbell close to shins -->
+      <path d="M212 198 L224 294" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round"/>
+      <line x1="176" y1="302" x2="272" y2="302" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+      <g>
+      <circle cx="224" cy="302" r="30" fill="#1e293b" stroke="#94a3b8" stroke-width="3.5"/>
+      <circle cx="224" cy="302" r="17" fill="none" stroke="#10b981" stroke-opacity="0.7" stroke-width="2.5"/>
+      <circle cx="224" cy="302" r="5" fill="#cbd5e1"/>
+    </g>
+      <g stroke="#6ee7b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+      <path d="M338 194 Q346 154 316 128"/>
+      <polyline points="325.7,130.6 316,128 318.6,137.7"/>
+    </g>
+    
+</svg>
