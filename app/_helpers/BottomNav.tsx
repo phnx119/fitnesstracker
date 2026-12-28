@@ -10,22 +10,25 @@ import {
 } from '@mui/material';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
-import { FIXED_NAV_ITEMS } from './SideNav';
+import { CS_NAV_ITEM, FIXED_NAV_ITEMS } from './SideNav';
 
 export default function BottomNav() {
     const router = useRouter();
     const pathname = usePathname();
     const { settings } = useAppSettings();
     const showDbViewer = settings.showDbViewer;
+    const showCsTab = settings.showCsTab;
 
     const NAV_ITEMS = useMemo(
         () => [
-            ...FIXED_NAV_ITEMS,
+            FIXED_NAV_ITEMS[0],
+            ...(showCsTab ? [CS_NAV_ITEM] : []),
+            ...FIXED_NAV_ITEMS.slice(1),
             ...(showDbViewer
                 ? [{ label: 'DB', path: '/dbviewer', icon: <StorageIcon /> }]
                 : []),
         ],
-        [showDbViewer],
+        [showCsTab, showDbViewer],
     );
 
     const activeIndex = useMemo(() => {

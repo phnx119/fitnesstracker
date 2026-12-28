@@ -10,16 +10,17 @@ import { BottomNavigationAction, Divider, Stack } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 
+export const CS_NAV_ITEM = {
+    label: 'CS',
+    path: '/cs/mirage/t',
+    icon: <FlareIcon />,
+};
+
 export const FIXED_NAV_ITEMS = [
     {
         label: 'Training',
         path: '/training/plans',
         icon: <FitnessCenterIcon />,
-    },
-    {
-        label: 'CS',
-        path: '/cs/mirage/t',
-        icon: <FlareIcon />,
     },
     {
         label: 'Personal',
@@ -37,15 +38,18 @@ export default function SideNav() {
     const router = useRouter();
     const { settings } = useAppSettings();
     const showDbViewer = settings.showDbViewer;
+    const showCsTab = settings.showCsTab;
 
     const NAV_ITEMS = useMemo(
         () => [
-            ...FIXED_NAV_ITEMS,
+            FIXED_NAV_ITEMS[0],
+            ...(showCsTab ? [CS_NAV_ITEM] : []),
+            ...FIXED_NAV_ITEMS.slice(1),
             ...(showDbViewer
                 ? [{ label: 'DB', path: '/dbviewer', icon: <StorageIcon /> }]
                 : []),
         ],
-        [showDbViewer],
+        [showCsTab, showDbViewer],
     );
 
     const handlePrefetch = (path: string) => {

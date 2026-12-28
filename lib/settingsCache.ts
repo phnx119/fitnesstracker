@@ -7,6 +7,7 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react';
 
 export interface AppSettings {
     showDbViewer: boolean;
+    showCsTab: boolean;
     bigScreenMode: boolean;
     landingPage: string;
     progressMetric: number;
@@ -15,6 +16,7 @@ export interface AppSettings {
 
 export const DEFAULT_SETTINGS: AppSettings = {
     showDbViewer: false,
+    showCsTab: false,
     bigScreenMode: true,
     landingPage: '/training/plans',
     progressMetric: 0,
@@ -97,6 +99,10 @@ function getClientSnapshot(): AppSettings {
             typeof cached.showDbViewer === 'boolean'
                 ? cached.showDbViewer
                 : DEFAULT_SETTINGS.showDbViewer,
+        showCsTab:
+            typeof cached.showCsTab === 'boolean'
+                ? cached.showCsTab
+                : DEFAULT_SETTINGS.showCsTab,
         bigScreenMode:
             typeof cached.bigScreenMode === 'boolean'
                 ? cached.bigScreenMode
@@ -120,6 +126,7 @@ function getClientSnapshot(): AppSettings {
 function areSettingsEqual(a: AppSettings, b: AppSettings): boolean {
     return (
         a.showDbViewer === b.showDbViewer &&
+        a.showCsTab === b.showCsTab &&
         a.bigScreenMode === b.bigScreenMode &&
         a.landingPage === b.landingPage &&
         a.progressMetric === b.progressMetric &&
@@ -135,6 +142,10 @@ export function writeSettingsCache(partial: Partial<AppSettings>): void {
             typeof partial.showDbViewer === 'boolean'
                 ? partial.showDbViewer
                 : current.showDbViewer,
+        showCsTab:
+            typeof partial.showCsTab === 'boolean'
+                ? partial.showCsTab
+                : current.showCsTab,
         bigScreenMode:
             typeof partial.bigScreenMode === 'boolean'
                 ? partial.bigScreenMode
@@ -217,6 +228,10 @@ export function useAppSettings(): {
                 typeof liveSettings.showDbViewer === 'boolean'
                     ? liveSettings.showDbViewer
                     : DEFAULT_SETTINGS.showDbViewer,
+            showCsTab:
+                typeof liveSettings.showCsTab === 'boolean'
+                    ? liveSettings.showCsTab
+                    : DEFAULT_SETTINGS.showCsTab,
             bigScreenMode:
                 typeof liveSettings.bigScreenMode === 'boolean'
                     ? liveSettings.bigScreenMode
@@ -243,6 +258,10 @@ export function useAppSettings(): {
                 typeof liveSettings.showDbViewer === 'boolean'
                     ? liveSettings.showDbViewer
                     : cached.showDbViewer,
+            showCsTab:
+                typeof liveSettings.showCsTab === 'boolean'
+                    ? liveSettings.showCsTab
+                    : cached.showCsTab,
             bigScreenMode:
                 typeof liveSettings.bigScreenMode === 'boolean'
                     ? liveSettings.bigScreenMode

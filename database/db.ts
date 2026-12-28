@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 
 // INCREMENT AFTER EVERY SCHEMA CHANGE
-const version = 14;
+const version = 15;
 
 // tableName: { rowName: defaultValue as type }
 // id is added automatically
@@ -9,6 +9,7 @@ const version = 14;
 const schemaDefinition = {
     Settings: {
         showDbViewer: { default: true as boolean, index: false },
+        showCsTab: { default: false as boolean, index: false },
         bigScreenMode: { default: true as boolean, index: false },
         landingPage: { default: '' as string, index: false },
         progressMetric: { default: 1 as number, index: false },
@@ -98,6 +99,7 @@ class FitnessDatabase extends Dexie {
             tx.table('Settings').add({
                 id: 1,
                 showDbViewer: false,
+                showCsTab: false,
                 landingPage: '/training/plans',
                 theme: 'defaultMui',
             });

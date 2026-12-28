@@ -1,6 +1,6 @@
 'use client';
 
-import { FIXED_NAV_ITEMS } from '@/app/_helpers/SideNav';
+import { CS_NAV_ITEM, FIXED_NAV_ITEMS } from '@/app/_helpers/SideNav';
 import Header from '@/components/Header';
 import TabContentStack from '@/components/TabContentStack';
 import { dbInstance } from '@/database/db';
@@ -23,6 +23,7 @@ import SettingsGroup from './SettingsGroup';
 export default function Settings() {
     const { settings } = useAppSettings();
     const showDbViewer = settings.showDbViewer;
+    const showCsTab = settings.showCsTab;
     const bigScreenMode = settings.bigScreenMode;
     const landingPage = settings.landingPage;
     const currentTheme = (settings.theme as ThemeKey) || 'defaultMui';
@@ -31,7 +32,9 @@ export default function Settings() {
     const progressMetric = settings.progressMetric;
 
     const landingPages = [
-        ...FIXED_NAV_ITEMS,
+        FIXED_NAV_ITEMS[0],
+        ...(showCsTab || landingPage === CS_NAV_ITEM.path ? [CS_NAV_ITEM] : []),
+        ...FIXED_NAV_ITEMS.slice(1),
         { label: 'Home', path: '/home', icon: null },
     ];
 
@@ -60,6 +63,12 @@ export default function Settings() {
         await dbInstance.Settings.update(1, { showDbViewer: newValue });
     }
 
+    async function toggleCsTab(event: React.ChangeEvent<HTMLInputElement>) {
+        const newValue = event.target.checked;
+        writeSettingsCache({ showCsTab: newValue });
+        await dbInstance.Settings.update(1, { showCsTab: newValue });
+    }
+
     async function toggleBigScreen(event: React.ChangeEvent<HTMLInputElement>) {
         const newValue = !event.target.checked;
         writeSettingsCache({ bigScreenMode: newValue });
@@ -70,6 +79,7 @@ export default function Settings() {
         const defaults = {
             id: 1,
             showDbViewer: true,
+            showCsTab: false,
             bigScreenMode: true,
             landingPage: '/home',
             progressMetric: 0,
@@ -179,6 +189,16 @@ export default function Settings() {
                                 />
                             }
                             label="Show Database Viewer"
+                        />
+
+                        <FormControlLabel
+                            control={
+                                <Switch
+                                    checked={showCsTab}
+                                    onChange={toggleCsTab}
+                                />
+                            }
+                            label="Show CS Tab"
                         />
                     </SettingsGroup>
 
