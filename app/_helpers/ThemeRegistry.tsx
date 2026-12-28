@@ -1,6 +1,7 @@
 'use client';
 
 import NavigationProgress from '@/components/NavigationProgress';
+import OrientationLock from '@/components/OrientationLock';
 import { useAppSettings } from '@/lib/settingsCache';
 import { createAppTheme } from '@/theme';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
@@ -35,6 +36,7 @@ export default function ThemeRegistry({ children }: PropsWithChildren) {
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
             <ThemeProvider theme={theme}>
                 <CssBaseline />
+                <OrientationLock />
                 <Suspense fallback={null}>
                     <NavigationProgress />
                 </Suspense>
