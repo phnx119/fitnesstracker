@@ -1,6 +1,6 @@
 'use client';
 
-import { dbInstance } from '@/database/db';
+import { useAppSettings } from '@/lib/settingsCache';
 import StorageIcon from '@mui/icons-material/Storage';
 import {
     BottomNavigation,
@@ -8,7 +8,6 @@ import {
     Divider,
     Stack,
 } from '@mui/material';
-import { useLiveQuery } from 'dexie-react-hooks';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import { FIXED_NAV_ITEMS } from './SideNav';
@@ -16,9 +15,8 @@ import { FIXED_NAV_ITEMS } from './SideNav';
 export default function BottomNav() {
     const router = useRouter();
     const pathname = usePathname();
-
-    const showDbViewer =
-        useLiveQuery(() => dbInstance.Settings.get(1))?.showDbViewer ?? true;
+    const { settings } = useAppSettings();
+    const showDbViewer = settings.showDbViewer;
 
     const NAV_ITEMS = useMemo(
         () => [
@@ -36,6 +34,19 @@ export default function BottomNav() {
         );
         return index !== -1 ? index : 1;
     }, [pathname, NAV_ITEMS]);
+
+    function handleNavigation(_event: React.SyntheticEvent, newValue: number) {
+        const targetPath = NAV_ITEMS[newValue]?.path;
+        if (targetPath && targetPath !== pathname) {
+            router.push(targetPath);
+        }
+    }
+
+    function handlePrefetch(path: string) {
+        if (typeof navigator !== 'undefined' && navigator.onLine) {
+            router.prefetch(path);
+        }
+    }
 
     return (
         <Stack
@@ -56,17 +67,11 @@ export default function BottomNav() {
                         key={item.path}
                         label={item.label}
                         icon={item.icon}
-                        onTouchStart={() => router.prefetch(item.path)}
+                        onTouchStart={() => handlePrefetch(item.path)}
+                        onMouseEnter={() => handlePrefetch(item.path)}
                     />
                 ))}
             </BottomNavigation>
         </Stack>
     );
-
-    function handleNavigation(_event: React.SyntheticEvent, newValue: number) {
-        const targetPath = NAV_ITEMS[newValue]?.path;
-        if (targetPath && targetPath !== pathname) {
-            router.push(targetPath);
-        }
-    }
 }

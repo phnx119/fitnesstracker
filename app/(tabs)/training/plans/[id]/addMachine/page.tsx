@@ -1,58 +1,22 @@
 'use client';
 
-import Header from '@/components/Header';
-import { dbInstance, Row } from '@/database/db';
-import { Stack } from '@mui/material';
-import { useLiveQuery } from 'dexie-react-hooks';
-import { useParams } from 'next/navigation';
-import MachineList from '../../../machines/MachineList';
+import GlobalLoading from '@/app/loading';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
-export default function AddMachine() {
-    const planTable = dbInstance.WorkoutPlan;
+export default function LegacyPlanAddMachineRedirect() {
+    const { id } = useParams<{ id: string }>();
+    const router = useRouter();
 
-    const { id: idString } = useParams<{ id: string }>();
-    const planId = Number(idString);
-    const plan = useLiveQuery(() => planTable.get(planId));
-
-    const machines = useLiveQuery(() => dbInstance.Machine.toArray()) ?? [];
-    const selectedMachineIds =
-        useLiveQuery(
-            () =>
-                dbInstance.PlanMachine.where('planId').equals(planId).toArray(),
-            [planId],
-        )?.map((item) => item.machineId) ?? [];
-
-    return plan ? (
-        <>
-            <Header title={`Select Machines for ${plan.name}`} />
-            <Stack sx={{ p: 1, overflow: 'auto' }}>
-                <MachineList
-                    machines={machines}
-                    onClick={handleSelect}
-                    selectedIds={selectedMachineIds}
-                />
-            </Stack>
-        </>
-    ) : null;
-
-    async function handleSelect(machine: Row<'Machine'>) {
-        if (!plan) {
-            return;
-        }
-
-        const existing = await dbInstance.PlanMachine.where('planId')
-            .equals(plan.id)
-            .and((pm) => pm.machineId === machine.id)
-            .first();
-
-        if (existing) {
-            await dbInstance.PlanMachine.delete(existing.id);
+    useEffect(() => {
+        if (id) {
+            router.replace(
+                `/training/plan/addMachine?id=${encodeURIComponent(id)}`,
+            );
         } else {
-            await dbInstance.PlanMachine.add({
-                planId: plan.id,
-                machineId: machine.id,
-                orderIndex: selectedMachineIds.length + 1,
-            });
+            router.replace('/training/plans');
         }
-    }
+    }, [id, router]);
+
+    return <GlobalLoading />;
 }

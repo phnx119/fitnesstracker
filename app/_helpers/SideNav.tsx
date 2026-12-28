@@ -1,13 +1,12 @@
 'use client';
 
-import { dbInstance } from '@/database/db';
+import { useAppSettings } from '@/lib/settingsCache';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import FlareIcon from '@mui/icons-material/Flare';
 import PersonIcon from '@mui/icons-material/Person';
 import SettingsIcon from '@mui/icons-material/Settings';
 import StorageIcon from '@mui/icons-material/Storage';
 import { BottomNavigationAction, Divider, Stack } from '@mui/material';
-import { useLiveQuery } from 'dexie-react-hooks';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 
@@ -36,9 +35,8 @@ export const FIXED_NAV_ITEMS = [
 
 export default function SideNav() {
     const router = useRouter();
-
-    const showDbViewer =
-        useLiveQuery(() => dbInstance.Settings.get(1))?.showDbViewer ?? true;
+    const { settings } = useAppSettings();
+    const showDbViewer = settings.showDbViewer;
 
     const NAV_ITEMS = useMemo(
         () => [
@@ -49,6 +47,12 @@ export default function SideNav() {
         ],
         [showDbViewer],
     );
+
+    const handlePrefetch = (path: string) => {
+        if (typeof navigator !== 'undefined' && navigator.onLine) {
+            router.prefetch(path);
+        }
+    };
 
     return (
         <Stack
@@ -65,7 +69,8 @@ export default function SideNav() {
                         key={item.path}
                         label={item.label}
                         icon={item.icon}
-                        onTouchStart={() => router.prefetch(item.path)}
+                        onTouchStart={() => handlePrefetch(item.path)}
+                        onMouseEnter={() => handlePrefetch(item.path)}
                         onClick={() => router.push(item.path)}
                     />
                 ))}

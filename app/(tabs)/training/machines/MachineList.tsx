@@ -13,10 +13,12 @@ import React, { useCallback, useMemo } from 'react';
 
 const MachineItem = React.memo(function MachineItem({
     item,
+    index,
     isSelected,
     onClick,
 }: {
     item: Row<'Machine'>;
+    index: number;
     isSelected: boolean;
     onClick: (machine: Row<'Machine'>) => void;
 }) {
@@ -24,13 +26,17 @@ const MachineItem = React.memo(function MachineItem({
         onClick(item);
     }, [onClick, item]);
 
+    const isAboveFold = index < 6;
+
     return (
         <Stack sx={{ aspectRatio: 1 }}>
             <ImageListItem
                 onClick={handleClick}
                 sx={{
-                    contentVisibility: 'auto',
-                    containIntrinsicSize: '0 180px',
+                    ...(!isAboveFold && {
+                        contentVisibility: 'auto',
+                        containIntrinsicSize: 'auto 180px',
+                    }),
                     cursor: 'pointer',
                     borderRadius: 4,
                     overflow: 'hidden',
@@ -40,6 +46,7 @@ const MachineItem = React.memo(function MachineItem({
                 <BlobImage
                     blob={item.imageBlob}
                     cacheKey={`machine-${item.id}`}
+                    priority={isAboveFold}
                 />
 
                 {isSelected && (
@@ -76,11 +83,12 @@ export default function MachineList({
     const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
     return (
-        <ImageList cols={2} gap={8} sx={{ overflow: 'auto', m: 0 }}>
-            {machines.map((item) => (
+        <ImageList cols={2} gap={8} sx={{ overflow: 'visible', m: 0 }}>
+            {machines.map((item, index) => (
                 <MachineItem
                     key={item.id}
                     item={item}
+                    index={index}
                     isSelected={selectedSet.has(item.id)}
                     onClick={onClick}
                 />

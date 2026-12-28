@@ -3,7 +3,7 @@ import ThemeRegistry from './_helpers/ThemeRegistry';
 import './globals.css';
 
 export const viewport: Viewport = {
-    themeColor: '#000000',
+    themeColor: '#121212',
     width: 'device-width',
     initialScale: 1,
     maximumScale: 1,
@@ -25,14 +25,22 @@ export const metadata: Metadata = {
     },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('ft-theme-paint');if(!raw)return;var p=JSON.parse(raw);if(!p||typeof p!=='object')return;var r=document.documentElement;if(p.mode)r.style.colorScheme=p.mode;if(p.bg){r.style.backgroundColor=p.bg;r.style.setProperty('--app-bg',p.bg);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',p.bg);}if(p.paper)r.style.setProperty('--app-paper',p.paper);if(p.text){r.style.color=p.text;r.style.setProperty('--app-text',p.text);}if(p.primary)r.style.setProperty('--app-primary',p.primary);}catch(e){}})();`;
+
 export default function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="h-full w-full">
-            <body className="h-[100dvh] w-full flex flex-col m-0 p-0 overflow-hidden">
+        <html lang="en" className="h-full w-full" suppressHydrationWarning>
+            <head>
+                <meta name="color-scheme" content="dark light" />
+                <script
+                    dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+                />
+            </head>
+            <body className="h-[100dvh] w-full flex flex-col m-0 p-0 overflow-hidden bg-[var(--app-bg,#121212)] text-[var(--app-text,#ffffff)]">
                 <div
                     className="shrink-0"
                     style={{ height: 'env(safe-area-inset-top, 0px)' }}

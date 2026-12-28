@@ -4,17 +4,17 @@ import { BlobImage } from '@/components/BlobImage';
 import { Row } from '@/database/db';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import React from 'react';
 
 const PlanCard = React.memo(function PlanCard({
     plan,
+    priority = false,
 }: {
     plan: Row<'WorkoutPlan'>;
+    priority?: boolean;
 }) {
-    const pathName = usePathname();
     return (
-        <Link href={`${pathName}/${plan.id}`}>
+        <Link href={`/training/plan?id=${plan.id}`}>
             <Card>
                 <Stack
                     direction="row"
@@ -29,6 +29,7 @@ const PlanCard = React.memo(function PlanCard({
                         <BlobImage
                             blob={plan.imageBlob}
                             cacheKey={`plan-${plan.id}`}
+                            priority={priority}
                         />
                     </Stack>
                     <Typography sx={{ fontWeight: 500 }}>

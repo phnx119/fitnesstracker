@@ -240,6 +240,36 @@ export async function optimizeStoredBlobs(): Promise<void> {
     }
 }
 
+const BLOB_OPTIMIZED_KEY = 'ft-blobs-optimized-v1';
+
 if (typeof window !== 'undefined') {
-    setTimeout(optimizeStoredBlobs, 2000);
+    let alreadyOptimized = false;
+    try {
+        alreadyOptimized =
+            window.localStorage.getItem(BLOB_OPTIMIZED_KEY) === '1';
+    } catch {
+        // ignore storage access issues
+    }
+
+    if (!alreadyOptimized) {
+        const runOptimization = () => {
+            optimizeStoredBlobs()
+                .then(() => {
+                    try {
+                        window.localStorage.setItem(BLOB_OPTIMIZED_KEY, '1');
+                    } catch {
+                        // ignore storage access issues
+                    }
+                })
+                .catch(() => {
+                    // ignore non-fatal errors
+                });
+        };
+
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(runOptimization, { timeout: 5000 });
+        } else {
+            setTimeout(runOptimization, 4000);
+        }
+    }
 }

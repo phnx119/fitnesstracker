@@ -1,19 +1,3 @@
-// USAGE:
-// const { containerRef, registerPointRef, overlay } = useChartOverlay(
-//    {
-//        lineColor: '#ffffff',
-//        lineWidth: 2.5,
-//        pointRadius: 3,
-//        zIndex: 999,
-//        tension: 0,
-//        fillBelowBackground: 'linear-gradient(0deg,rgba(0, 0, 0, 0) 20%, rgba(0, 212, 255, 1) 100%)',
-//    }
-// );
-//
-// put containerRef onto the outer Stack that contains the elements
-// put registerPointRef() onto each column:
-//     ref={(el) => registerPointRef(set.id, el)}
-// put {overlay} into the stack that contains the scrolling items THE STACK HAS TO BE POSITION RELATIVE
 import {
     useCallback,
     useId,
@@ -118,6 +102,34 @@ function getSplinePath(points: OverlayPoint[], tension: number = 0): string {
     return path;
 }
 
+function arePointsEqual(a: OverlayPoint[], b: OverlayPoint[]): boolean {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+        if (
+            a[i].id !== b[i].id ||
+            Math.abs(a[i].x - b[i].x) > 0.5 ||
+            Math.abs(a[i].y - b[i].y) > 0.5
+        ) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function isInsideOverlay(node: Node | null): boolean {
+    let current: Node | null = node;
+    while (current) {
+        if (
+            current instanceof Element &&
+            current.hasAttribute('data-chart-overlay')
+        ) {
+            return true;
+        }
+        current = current.parentNode;
+    }
+    return false;
+}
+
 export function useChartOverlay<
     TContainer extends HTMLElement = HTMLDivElement,
 >(
@@ -202,10 +214,19 @@ export function useChartOverlay<
                 ? Math.max(container.clientHeight, contentEl.scrollHeight)
                 : container.scrollHeight || container.clientHeight;
 
-            setState({
-                points: newPoints,
-                containerWidth: contentWidth,
-                containerHeight: contentHeight,
+            setState((prev) => {
+                if (
+                    Math.abs(prev.containerWidth - contentWidth) <= 0.5 &&
+                    Math.abs(prev.containerHeight - contentHeight) <= 0.5 &&
+                    arePointsEqual(prev.points, newPoints)
+                ) {
+                    return prev;
+                }
+                return {
+                    points: newPoints,
+                    containerWidth: contentWidth,
+                    containerHeight: contentHeight,
+                };
             });
         };
 
@@ -214,7 +235,7 @@ export function useChartOverlay<
             rafId = requestAnimationFrame(updatePoints);
         };
 
-        updatePoints();
+        handleResize();
 
         const resizeObserver = new ResizeObserver(handleResize);
         resizeObserver.observe(container);
@@ -224,7 +245,14 @@ export function useChartOverlay<
             resizeObserver.observe(contentEl);
         }
 
-        const mutationObserver = new MutationObserver(handleResize);
+        const mutationObserver = new MutationObserver((mutations) => {
+            const hasRelevantMutation = mutations.some(
+                (m) => !isInsideOverlay(m.target),
+            );
+            if (hasRelevantMutation) {
+                handleResize();
+            }
+        });
         mutationObserver.observe(container, {
             childList: true,
             subtree: true,
@@ -268,6 +296,7 @@ export function useChartOverlay<
 
         return (
             <div
+                data-chart-overlay="true"
                 style={{
                     position: 'absolute',
                     top: 0,
@@ -349,6 +378,7 @@ export function useChartOverlay<
 
         return (
             <div
+                data-chart-overlay="true"
                 style={{
                     position: 'absolute',
                     top: 0,

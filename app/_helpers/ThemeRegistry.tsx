@@ -1,12 +1,12 @@
 'use client';
 
-import { dbInstance } from '@/database/db';
+import NavigationProgress from '@/components/NavigationProgress';
+import { useAppSettings } from '@/lib/settingsCache';
 import { createAppTheme } from '@/theme';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
-import { useLiveQuery } from 'dexie-react-hooks';
-import { PropsWithChildren, useEffect, useMemo } from 'react';
+import { PropsWithChildren, Suspense, useEffect, useMemo } from 'react';
 
 export default function ThemeRegistry({ children }: PropsWithChildren) {
     useEffect(() => {
@@ -23,8 +23,8 @@ export default function ThemeRegistry({ children }: PropsWithChildren) {
         }
     }, []);
 
-    const settings = useLiveQuery(() => dbInstance.Settings.get(1));
-    const activeThemeKey = settings?.theme || 'dark';
+    const { settings } = useAppSettings();
+    const activeThemeKey = settings.theme || 'defaultMui';
 
     const theme = useMemo(
         () => createAppTheme(activeThemeKey),
@@ -35,6 +35,9 @@ export default function ThemeRegistry({ children }: PropsWithChildren) {
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
             <ThemeProvider theme={theme}>
                 <CssBaseline />
+                <Suspense fallback={null}>
+                    <NavigationProgress />
+                </Suspense>
                 {children}
             </ThemeProvider>
         </AppRouterCacheProvider>

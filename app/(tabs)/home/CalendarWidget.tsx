@@ -3,7 +3,7 @@
 import { dbInstance } from '@/database/db';
 import { Box } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
 import HomeWidgetCard from './HomeWidgetCard';
@@ -20,10 +20,12 @@ function formatDateKey(date: Date): string {
 }
 
 export default function GymCalendar({ gymDates }: GymCalendarProps) {
-    // 1. Subscribe to live updates from Dexie MachineSession
-    const liveSessions = useLiveQuery(async () => {
-        return await dbInstance.MachineSession.toArray();
-    }, []);
+    // 1. Subscribe to live updates from Dexie MachineSession using the existing date index
+    const liveDateKeys = useLiveQuery(async () => {
+        if (gymDates) return [];
+        const keys = await dbInstance.MachineSession.orderBy('date').keys();
+        return keys as number[];
+    }, [gymDates]);
 
     // 2. Convert Date.now() millisecond timestamps to local YYYY-MM-DD keys
     const activeDateSet = useMemo(() => {
@@ -31,33 +33,34 @@ export default function GymCalendar({ gymDates }: GymCalendarProps) {
             return new Set(gymDates);
         }
 
-        if (!liveSessions) {
+        if (!liveDateKeys) {
             return new Set<string>();
         }
 
-        const dateKeys = liveSessions
-            .filter((session) => Boolean(session.date))
-            .map((session) => formatDateKey(new Date(session.date)));
+        const dateKeys = liveDateKeys
+            .filter((timestamp) => Boolean(timestamp))
+            .map((timestamp) => formatDateKey(new Date(timestamp)));
 
         return new Set(dateKeys);
-    }, [gymDates, liveSessions]);
+    }, [gymDates, liveDateKeys]);
 
     // 3. Tile class assigner using Set.has() O(1) lookup
-    const tileClassName = ({ date, view }: { date: Date; view: string }) => {
-        if (view === 'month' && activeDateSet.has(formatDateKey(date))) {
-            return 'gym-day';
-        }
-        return '';
-    };
-
-    // 4. Force react-calendar to re-render tile DOM when DB dates finish loading
-    const calendarKey = Array.from(activeDateSet).sort().join(',');
+    const tileClassName = useCallback(
+        ({ date, view }: { date: Date; view: string }) => {
+            if (view === 'month' && activeDateSet.has(formatDateKey(date))) {
+                return 'gym-day';
+            }
+            return '';
+        },
+        [activeDateSet],
+    );
 
     return (
         <HomeWidgetCard>
             <Box
                 sx={(theme) => ({
                     width: '100%',
+                    minHeight: 310,
                     bgcolor: 'transparent',
 
                     // Global reset for all borders, outlines, and shadows inside react-calendar
@@ -130,7 +133,6 @@ export default function GymCalendar({ gymDates }: GymCalendarProps) {
                 })}
             >
                 <Calendar
-                    key={calendarKey}
                     tileClassName={tileClassName}
                     minDetail="month"
                     maxDetail="month"

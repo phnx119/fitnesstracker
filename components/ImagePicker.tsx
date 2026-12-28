@@ -14,12 +14,13 @@ import {
     DialogContent,
     DialogTitle,
     IconButton,
+    Skeleton,
 } from '@mui/material';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import type { Table } from 'dexie';
-import { useEffect, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { invalidateBlobUrl } from './BlobImage';
 
 type TablesWithImage = {
@@ -41,6 +42,10 @@ export default function ImagePicker({
     const [compressedBlob, setCompressedBlob] = useState<Blob | null>(null);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [imageUrl, setImageUrl] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+
+    const imageUrlRef = useRef<string | null>(null);
+    const previewUrlRef = useRef<string | null>(null);
 
     const table = dbInstance[tableName] as unknown as Table<
         { imageBlob?: Blob },
@@ -48,18 +53,119 @@ export default function ImagePicker({
     >;
 
     useEffect(() => {
-        loadImage();
+        imageUrlRef.current = imageUrl;
+    }, [imageUrl]);
+
+    useEffect(() => {
+        previewUrlRef.current = previewUrl;
+    }, [previewUrl]);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function fetchImage() {
+            const row = await table.get(dbRowId);
+            if (cancelled) return;
+
+            const nextUrl =
+                row?.imageBlob && row.imageBlob instanceof Blob
+                    ? URL.createObjectURL(row.imageBlob)
+                    : null;
+
+            setImageUrl((prev) => {
+                if (prev) URL.revokeObjectURL(prev);
+                return nextUrl;
+            });
+            setIsLoading(false);
+        }
+
+        fetchImage();
+
         return () => {
-            if (imageUrl) URL.revokeObjectURL(imageUrl);
-            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            cancelled = true;
+            if (imageUrlRef.current) {
+                URL.revokeObjectURL(imageUrlRef.current);
+                imageUrlRef.current = null;
+            }
+            if (previewUrlRef.current) {
+                URL.revokeObjectURL(previewUrlRef.current);
+                previewUrlRef.current = null;
+            }
         };
-    }, []);
+    }, [dbRowId, table]);
 
     const activeUrl = previewUrl || imageUrl;
 
+    async function reloadImage() {
+        const row = await table.get(dbRowId);
+        setImageUrl((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return row?.imageBlob && row.imageBlob instanceof Blob
+                ? URL.createObjectURL(row.imageBlob)
+                : null;
+        });
+    }
+
+    function closeDialog() {
+        setShowDialog(false);
+    }
+
+    async function handleFileChange(
+        event: ChangeEvent<HTMLInputElement>,
+    ): Promise<void> {
+        const file = event.target.files?.[0];
+        if (!file) {
+            return;
+        }
+
+        const resized = await resizeImage(file, 600);
+        setCompressedBlob(resized);
+
+        setPreviewUrl((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return URL.createObjectURL(resized);
+        });
+    }
+
+    async function handleSaveClick(): Promise<void> {
+        if (!compressedBlob) {
+            return;
+        }
+
+        const cacheKey = `${tableName === 'Machine' ? 'machine' : 'plan'}-${dbRowId}`;
+        invalidateBlobUrl(cacheKey);
+
+        await table.update(dbRowId, { imageBlob: compressedBlob });
+        setCompressedBlob(null);
+        setPreviewUrl((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return null;
+        });
+        await reloadImage();
+    }
+
+    async function handleDeleteClick(): Promise<void> {
+        const cacheKey = `${tableName === 'Machine' ? 'machine' : 'plan'}-${dbRowId}`;
+        invalidateBlobUrl(cacheKey);
+
+        setCompressedBlob(null);
+        setPreviewUrl((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return null;
+        });
+        await table.update(dbRowId, { imageBlob: undefined });
+        await reloadImage();
+    }
+
     const imagePickerContent = (
         <Stack sx={{ gap: 1, p: 1 }}>
-            {activeUrl ? (
+            {isLoading && !activeUrl ? (
+                <Skeleton
+                    variant="rounded"
+                    animation="wave"
+                    sx={{ width: '100%', aspectRatio: '1 / 1' }}
+                />
+            ) : activeUrl ? (
                 <Box
                     component="img"
                     src={activeUrl}
@@ -146,67 +252,6 @@ export default function ImagePicker({
             </Card>
         </Stack>
     );
-
-    async function loadImage() {
-        const row = await table.get(dbRowId);
-        setImageUrl((prev) => {
-            if (prev) URL.revokeObjectURL(prev);
-            return row?.imageBlob && row.imageBlob instanceof Blob
-                ? URL.createObjectURL(row.imageBlob)
-                : null;
-        });
-    }
-
-    function closeDialog() {
-        setShowDialog(false);
-    }
-
-    async function handleFileChange(
-        event: ChangeEvent<HTMLInputElement>,
-    ): Promise<void> {
-        const file = event.target.files?.[0];
-        if (!file) {
-            return;
-        }
-
-        const resized = await resizeImage(file, 600);
-        setCompressedBlob(resized);
-
-        setPreviewUrl((prev) => {
-            if (prev) URL.revokeObjectURL(prev);
-            return URL.createObjectURL(resized);
-        });
-    }
-
-    async function handleSaveClick(): Promise<void> {
-        if (!compressedBlob) {
-            return;
-        }
-
-        const cacheKey = `${tableName === 'Machine' ? 'machine' : 'plan'}-${dbRowId}`;
-        invalidateBlobUrl(cacheKey);
-
-        await table.update(dbRowId, { imageBlob: compressedBlob });
-        setCompressedBlob(null);
-        setPreviewUrl((prev) => {
-            if (prev) URL.revokeObjectURL(prev);
-            return null;
-        });
-        loadImage();
-    }
-
-    async function handleDeleteClick(): Promise<void> {
-        const cacheKey = `${tableName === 'Machine' ? 'machine' : 'plan'}-${dbRowId}`;
-        invalidateBlobUrl(cacheKey);
-
-        setCompressedBlob(null);
-        setPreviewUrl((prev) => {
-            if (prev) URL.revokeObjectURL(prev);
-            return null;
-        });
-        await table.update(dbRowId, { imageBlob: undefined });
-        loadImage();
-    }
 }
 
 async function resizeImage(file: File, maxSize = 512): Promise<Blob> {

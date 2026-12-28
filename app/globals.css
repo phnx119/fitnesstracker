@@ -1,4 +1,11 @@
+@layer theme, base, mui, components, utilities;
 @import 'tailwindcss';
+
+:root {
+    color-scheme: dark;
+    background-color: var(--app-bg, #121212);
+    color: var(--app-text, #ffffff);
+}
 
 @layer base {
     * {
@@ -11,10 +18,46 @@
         overscroll-behavior-y: none;
         touch-action: manipulation;
         user-select: none;
+        background-color: var(--app-bg, #121212);
+        color: var(--app-text, #ffffff);
     }
 
     input,
     textarea {
         user-select: text;
+    }
+}
+
+@keyframes ft-nav-indeterminate {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(350%);
+    }
+}
+
+.ft-nav-progress-bar {
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ft-nav-progress-bar {
+        animation: ft-nav-indeterminate 1.1s cubic-bezier(0.4, 0, 0.2, 1)
+            infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ft-nav-progress-bar {
+        width: 100%;
+        opacity: 0.7;
+    }
+}
+
+@media (forced-colors: active) {
+    .MuiSkeleton-root {
+        forced-color-adjust: none;
+        background-color: GrayText;
     }
 }

@@ -4,6 +4,7 @@ import { FIXED_NAV_ITEMS } from '@/app/_helpers/SideNav';
 import Header from '@/components/Header';
 import TabContentStack from '@/components/TabContentStack';
 import { dbInstance } from '@/database/db';
+import { useAppSettings, writeSettingsCache } from '@/lib/settingsCache';
 import { THEMES, ThemeKey } from '@/theme';
 import {
     Box,
@@ -17,23 +18,66 @@ import {
     Stack,
     Switch,
 } from '@mui/material';
-import { useLiveQuery } from 'dexie-react-hooks';
 import SettingsGroup from './SettingsGroup';
 
 export default function Settings() {
-    const settings = useLiveQuery(() => dbInstance.Settings.get(1));
-    const showDbViewer = settings?.showDbViewer ?? false;
-    const bigScreenMode = settings?.bigScreenMode ?? true;
-    const landingPage = settings?.landingPage ?? '/training/plans';
-    const currentTheme = (settings?.theme as ThemeKey) || 'defaultMui';
+    const { settings } = useAppSettings();
+    const showDbViewer = settings.showDbViewer;
+    const bigScreenMode = settings.bigScreenMode;
+    const landingPage = settings.landingPage;
+    const currentTheme = (settings.theme as ThemeKey) || 'defaultMui';
 
     const progressMetricOptions = ['Weight', 'E1RM'];
-    const progressMetric = settings?.progressMetric ?? 0;
+    const progressMetric = settings.progressMetric;
 
     const landingPages = [
         ...FIXED_NAV_ITEMS,
         { label: 'Home', path: '/home', icon: null },
     ];
+
+    async function handleThemeChange(e: SelectChangeEvent) {
+        const theme = e.target.value;
+        writeSettingsCache({ theme });
+        await dbInstance.Settings.update(1, { theme });
+    }
+
+    async function handleProgressMetricChange(value: number) {
+        writeSettingsCache({ progressMetric: value });
+        await dbInstance.Settings.update(1, { progressMetric: value });
+    }
+
+    async function handleLandingPageSelect(e: SelectChangeEvent) {
+        const landingPageValue = e.target.value;
+        writeSettingsCache({ landingPage: landingPageValue });
+        await dbInstance.Settings.update(1, {
+            landingPage: landingPageValue,
+        });
+    }
+
+    async function toggleDbViewer(event: React.ChangeEvent<HTMLInputElement>) {
+        const newValue = event.target.checked;
+        writeSettingsCache({ showDbViewer: newValue });
+        await dbInstance.Settings.update(1, { showDbViewer: newValue });
+    }
+
+    async function toggleBigScreen(event: React.ChangeEvent<HTMLInputElement>) {
+        const newValue = !event.target.checked;
+        writeSettingsCache({ bigScreenMode: newValue });
+        await dbInstance.Settings.update(1, { bigScreenMode: newValue });
+    }
+
+    async function setupSettings() {
+        const defaults = {
+            id: 1,
+            showDbViewer: true,
+            bigScreenMode: true,
+            landingPage: '/home',
+            progressMetric: 0,
+            theme: 'defaultMui',
+        };
+        writeSettingsCache(defaults);
+        await dbInstance.Settings.put(defaults);
+    }
 
     return (
         <Stack sx={{ overflow: 'auto' }}>
@@ -148,7 +192,9 @@ export default function Settings() {
                                 label="Progress Metric"
                                 labelId="progressMetricLabel"
                                 onChange={(e) =>
-                                    handleProgressMetricChange(e.target.value)
+                                    handleProgressMetricChange(
+                                        Number(e.target.value),
+                                    )
                                 }
                             >
                                 {progressMetricOptions.map((item, index) => (
@@ -167,49 +213,4 @@ export default function Settings() {
             </TabContentStack>
         </Stack>
     );
-
-    async function handleThemeChange(e: SelectChangeEvent) {
-        await dbInstance.Settings.update(1, {
-            theme: e.target.value,
-        });
-    }
-
-    async function handleProgressMetricChange(value: number) {
-        await dbInstance.Settings.update(1, {
-            progressMetric: value,
-        });
-    }
-
-    async function handleLandingPageSelect(e: SelectChangeEvent) {
-        await dbInstance.Settings.update(1, {
-            landingPage: e.target.value,
-        });
-    }
-
-    async function toggleDbViewer(event: React.ChangeEvent<HTMLInputElement>) {
-        const newValue = event.target.checked;
-
-        await dbInstance.Settings.update(1, {
-            showDbViewer: newValue,
-        });
-    }
-
-    async function toggleBigScreen(event: React.ChangeEvent<HTMLInputElement>) {
-        const newValue = !event.target.checked;
-
-        await dbInstance.Settings.update(1, {
-            bigScreenMode: newValue,
-        });
-    }
-
-    async function setupSettings() {
-        await dbInstance.Settings.put({
-            id: 1,
-            showDbViewer: true,
-            bigScreenMode: true,
-            landingPage: '/home',
-            progressMetric: 0,
-            theme: 'defaultMui',
-        });
-    }
 }
