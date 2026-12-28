@@ -125,6 +125,7 @@ export default function NumberField({
                             render={(inputProps, state) => (
                                 <OutlinedInput
                                     inputRef={inputProps.ref}
+                                    type="search"
                                     // Display value always uses commas
                                     value={state.inputValue.replace('.', ',')}
                                     onBlur={inputProps.onBlur}
@@ -144,8 +145,31 @@ export default function NumberField({
                                     slotProps={{
                                         input: {
                                             ...inputProps,
+                                            // Override Base UI's type="text" to suppress Chrome Android password/autofill bar
+                                            type: 'search',
+                                            inputMode:
+                                                inputProps.inputMode ??
+                                                'decimal',
+                                            autoComplete: 'off',
+                                            autoCorrect: 'off',
+                                            autoCapitalize: 'none',
+                                            spellCheck: false,
+                                            enterKeyHint: 'done',
+                                            ...({
+                                                'data-1p-ignore': true,
+                                                'data-lpignore': 'true',
+                                                'data-bwignore': 'true',
+                                                'data-form-type': 'other',
+                                            } as Record<string, unknown>),
                                             sx: {
                                                 textAlign: 'center',
+                                                '&::-webkit-search-cancel-button':
+                                                    {
+                                                        WebkitAppearance:
+                                                            'none',
+                                                        appearance: 'none',
+                                                        display: 'none',
+                                                    },
                                             },
                                         },
                                     }}
