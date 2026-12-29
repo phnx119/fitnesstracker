@@ -9,7 +9,7 @@ export default function AddMachinePage() {
         <Suspense
             fallback={
                 <>
-                    <Header title="Übungen" />
+                    <Header title="" />
                     <Stack
                         sx={{ p: 1.5, flex: 1, minHeight: 0, overflow: 'auto' }}
                     >

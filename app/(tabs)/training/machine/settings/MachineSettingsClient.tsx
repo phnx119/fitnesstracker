@@ -7,8 +7,11 @@ import { FormSettingsSkeleton } from '@/components/Skeletons';
 import { dbInstance, Row } from '@/database/db';
 import {
     getExercisePresetById,
+    getMachineDisplayName,
+    getPresetName,
     type ExercisePreset,
 } from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { FitnessCenter } from '@mui/icons-material';
 import { Button, debounce, Stack, TextField, Typography } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
@@ -16,6 +19,7 @@ import { useEffect, useMemo, useState } from 'react';
 import TrainingContainer from '../../TrainingContainer';
 
 export default function MachineSettingsClient() {
+    const { language, t } = useI18n();
     const searchParams = useSearchParams();
     const machineId = Number(searchParams.get('id'));
     const hasValidId = Number.isFinite(machineId) && machineId > 0;
@@ -33,13 +37,17 @@ export default function MachineSettingsClient() {
         dbInstance.Machine.get(machineId).then((fetchedMachine) => {
             if (!cancelled) {
                 setMachine(fetchedMachine ?? null);
-                setName(fetchedMachine?.name ?? '');
+                setName(
+                    fetchedMachine
+                        ? getMachineDisplayName(fetchedMachine, language)
+                        : '',
+                );
             }
         });
         return () => {
             cancelled = true;
         };
-    }, [machineId, hasValidId]);
+    }, [machineId, hasValidId, language]);
 
     const debouncedSave = useMemo(
         () =>
@@ -66,20 +74,22 @@ export default function MachineSettingsClient() {
         debouncedSave.clear();
         invalidateBlobUrl(`machine-${machineId}`);
 
+        const localizedPresetName = getPresetName(preset, language);
+
         await dbInstance.Machine.update(machineId, {
-            name: preset.name,
+            name: localizedPresetName,
             imageUrl: preset.image,
             presetId: preset.id,
             imageBlob: undefined,
         });
 
-        setName(preset.name);
+        setName(localizedPresetName);
         setPresetRevision((rev) => rev + 1);
         setMachine((prev) =>
             prev
                 ? {
                       ...prev,
-                      name: preset.name,
+                      name: localizedPresetName,
                       imageUrl: preset.image,
                       presetId: preset.id,
                       imageBlob: undefined,
@@ -89,14 +99,17 @@ export default function MachineSettingsClient() {
     }
 
     const activePreset = getExercisePresetById(machine?.presetId);
+    const activePresetName = activePreset
+        ? getPresetName(activePreset, language)
+        : null;
 
     return (
-        <TrainingContainer title="Edit Machine">
+        <TrainingContainer title={t.exercises.editExercise}>
             {machine === undefined ? (
                 <FormSettingsSkeleton />
             ) : machine === null ? (
                 <Typography color="text.secondary" sx={{ p: 2 }}>
-                    Übung nicht gefunden.
+                    {t.exercises.notFound}
                 </Typography>
             ) : (
                 <Stack sx={{ gap: 1.5, flex: 1 }}>
@@ -107,7 +120,7 @@ export default function MachineSettingsClient() {
                     />
 
                     <TextField
-                        label="Name"
+                        label={t.common.name}
                         value={name}
                         onChange={(e) => handleNameChange(e.target.value)}
                     />
@@ -119,17 +132,16 @@ export default function MachineSettingsClient() {
                             startIcon={<FitnessCenter />}
                             onClick={() => setPresetPickerOpen(true)}
                         >
-                            {activePreset
-                                ? `Preset ändern (${activePreset.name})`
-                                : 'Preset auswählen'}
+                            {activePresetName
+                                ? t.exercises.changePreset(activePresetName)
+                                : t.exercises.selectPreset}
                         </Button>
                         <Typography
                             variant="caption"
                             color="text.secondary"
                             sx={{ px: 0.5 }}
                         >
-                            Übernimmt Name und Bild aus einem Preset – bisherige
-                            Trainingsdaten bleiben unverändert.
+                            {t.exercises.presetPreserveCaption}
                         </Typography>
                     </Stack>
 

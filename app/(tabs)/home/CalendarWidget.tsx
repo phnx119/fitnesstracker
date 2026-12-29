@@ -1,6 +1,7 @@
 'use client';
 
 import { dbInstance } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import { Box } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useMemo } from 'react';
@@ -20,6 +21,7 @@ function formatDateKey(date: Date): string {
 }
 
 export default function GymCalendar({ gymDates }: GymCalendarProps) {
+    const { dateLocale, t } = useI18n();
     // 1. Subscribe to live updates from Dexie MachineSession using the existing date index
     const liveDateKeys = useLiveQuery(async () => {
         if (gymDates) return [];
@@ -133,6 +135,11 @@ export default function GymCalendar({ gymDates }: GymCalendarProps) {
                 })}
             >
                 <Calendar
+                    locale={dateLocale}
+                    prevAriaLabel={t.home.calendarPrevMonth}
+                    nextAriaLabel={t.home.calendarNextMonth}
+                    prev2AriaLabel={t.home.calendarPrevYear}
+                    next2AriaLabel={t.home.calendarNextYear}
                     tileClassName={tileClassName}
                     minDetail="month"
                     maxDetail="month"

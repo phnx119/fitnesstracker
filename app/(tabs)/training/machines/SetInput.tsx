@@ -2,11 +2,13 @@
 
 import NumberField from '@/components/NumberField';
 import { dbInstance } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import { Stack } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 
 export default function SetInput({ setId }: { setId: number }) {
+    const { t } = useI18n();
     const setData = useLiveQuery(
         () => dbInstance.SetRecord.get(setId),
         [setId],
@@ -90,13 +92,13 @@ export default function SetInput({ setId }: { setId: number }) {
     return (
         <Stack direction="row" sx={{ gap: 2 }}>
             <NumberField
-                label="Reps"
+                label={t.exercises.reps}
                 value={reps}
                 onValueChange={(e) => updateReps(e)}
                 showButtons
             />
             <NumberField
-                label="Weight"
+                label={t.exercises.weight}
                 value={weight}
                 onValueChange={(e) => updateWeight(e)}
                 showButtons

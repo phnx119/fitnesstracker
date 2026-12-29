@@ -2,7 +2,12 @@
 
 import { BlobImage } from '@/components/BlobImage';
 import { Row } from '@/database/db';
-import { getExercisePresetById } from '@/lib/exercisePresets';
+import {
+    getCategoryLabel,
+    getExercisePresetById,
+    getMachineDisplayName,
+} from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { Add } from '@mui/icons-material';
 import { alpha, Box, Button, Stack, Typography } from '@mui/material';
 import React, { useCallback } from 'react';
@@ -26,8 +31,13 @@ const CatalogCard = React.memo(function CatalogCard({
     orderNumber: number | undefined;
     onToggle: (machine: Row<'Machine'>) => void;
 }) {
+    const { language, t } = useI18n();
     const isSelected = orderNumber !== undefined;
     const preset = getExercisePresetById(machine.presetId);
+    const displayName = getMachineDisplayName(machine, language);
+    const categoryLabel = preset?.category
+        ? getCategoryLabel(preset.category, language)
+        : null;
     const isAboveFold = index < 6;
 
     const handleClick = useCallback(() => {
@@ -52,8 +62,11 @@ const CatalogCard = React.memo(function CatalogCard({
                 aria-pressed={isSelected}
                 aria-label={
                     isSelected
-                        ? `${machine.name}, Position ${orderNumber} im Plan, zum Entfernen tippen`
-                        : `${machine.name} zum Plan hinzufügen`
+                        ? t.planEditor.catalogCardSelectedAria(
+                              displayName,
+                              orderNumber,
+                          )
+                        : t.planEditor.catalogCardUnselectedAria(displayName)
                 }
                 sx={(theme) => ({
                     display: 'flex',
@@ -179,16 +192,16 @@ const CatalogCard = React.memo(function CatalogCard({
                             WebkitBoxOrient: 'vertical',
                         }}
                     >
-                        {machine.name}
+                        {displayName}
                     </Typography>
-                    {preset?.category && (
+                    {categoryLabel && (
                         <Typography
                             variant="caption"
                             color="text.secondary"
                             noWrap
                             sx={{ lineHeight: 1.2 }}
                         >
-                            {preset.category}
+                            {categoryLabel}
                         </Typography>
                     )}
                 </Stack>
@@ -204,6 +217,8 @@ export default function PlanMachineCatalog({
     hasActiveFilter,
     onResetFilter,
 }: PlanMachineCatalogProps) {
+    const { t } = useI18n();
+
     if (machines.length === 0) {
         return (
             <Stack
@@ -217,7 +232,7 @@ export default function PlanMachineCatalog({
                 }}
             >
                 <Typography color="text.secondary">
-                    Keine Übungen gefunden.
+                    {t.planEditor.noExercisesFound}
                 </Typography>
                 {hasActiveFilter && onResetFilter && (
                     <Button
@@ -225,7 +240,7 @@ export default function PlanMachineCatalog({
                         size="small"
                         onClick={onResetFilter}
                     >
-                        Filter zurücksetzen
+                        {t.planEditor.resetFilter}
                     </Button>
                 )}
             </Stack>
@@ -236,7 +251,7 @@ export default function PlanMachineCatalog({
         <Box
             component="ul"
             role="list"
-            aria-label="Verfügbare Übungen"
+            aria-label={t.planEditor.availableExercisesAria}
             sx={{
                 listStyle: 'none',
                 m: 0,

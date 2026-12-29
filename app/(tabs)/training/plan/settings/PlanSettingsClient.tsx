@@ -4,6 +4,7 @@ import ImagePicker from '@/components/ImagePicker';
 import { FormSettingsSkeleton } from '@/components/Skeletons';
 import { dbInstance, Row } from '@/database/db';
 import { setCachedFavPlanCount } from '@/lib/settingsCache';
+import { useI18n } from '@/lib/useI18n';
 import {
     debounce,
     FormControlLabel,
@@ -17,6 +18,7 @@ import { ChangeEvent, useEffect, useMemo, useState } from 'react';
 import TrainingContainer from '../../TrainingContainer';
 
 export default function PlanSettingsClient() {
+    const { t } = useI18n();
     const searchParams = useSearchParams();
     const planId = Number(searchParams.get('id'));
     const hasValidId = Number.isFinite(planId) && planId > 0;
@@ -62,19 +64,19 @@ export default function PlanSettingsClient() {
     };
 
     return (
-        <TrainingContainer title="Edit Plan">
+        <TrainingContainer title={t.plans.editPlan}>
             {plan === undefined ? (
                 <FormSettingsSkeleton showSwitch />
             ) : plan === null ? (
                 <Typography color="text.secondary" sx={{ p: 2 }}>
-                    Plan nicht gefunden.
+                    {t.plans.notFound}
                 </Typography>
             ) : (
                 <Stack sx={{ gap: 1, flex: 1 }}>
                     <ImagePicker tableName="WorkoutPlan" dbRowId={planId} />
                     <TextField
                         key={plan.id}
-                        label="Name"
+                        label={t.common.name}
                         defaultValue={plan.name}
                         onChange={(e) => debouncedSave(e.target.value)}
                     />
@@ -85,7 +87,7 @@ export default function PlanSettingsClient() {
                                 onChange={handleFavoriteToggle}
                             />
                         }
-                        label="Show in last used"
+                        label={t.plans.showInLastUsed}
                     />
                 </Stack>
             )}

@@ -1,10 +1,20 @@
 'use client';
 
-import { CS_NAV_ITEM, FIXED_NAV_ITEMS } from '@/app/_helpers/SideNav';
+import {
+    CS_NAV_ITEM,
+    FIXED_NAV_ITEMS,
+    type NavItemConfig,
+} from '@/app/_helpers/SideNav';
 import Header from '@/components/Header';
 import TabContentStack from '@/components/TabContentStack';
 import { dbInstance } from '@/database/db';
+import {
+    DEFAULT_LANGUAGE,
+    normalizeLanguage,
+    SUPPORTED_LANGUAGES,
+} from '@/lib/i18n';
 import { useAppSettings, writeSettingsCache } from '@/lib/settingsCache';
+import { useI18n } from '@/lib/useI18n';
 import { THEMES, ThemeKey } from '@/theme';
 import {
     Box,
@@ -22,21 +32,40 @@ import SettingsGroup from './SettingsGroup';
 
 export default function Settings() {
     const { settings } = useAppSettings();
+    const { t, language } = useI18n();
     const showDbViewer = settings.showDbViewer;
     const showCsTab = settings.showCsTab;
     const bigScreenMode = settings.bigScreenMode;
     const landingPage = settings.landingPage;
     const currentTheme = (settings.theme as ThemeKey) || 'defaultMui';
 
-    const progressMetricOptions = ['Weight', 'E1RM'];
+    const progressMetricOptions = [
+        t.settings.metricWeight,
+        t.settings.metricE1rm,
+    ];
     const progressMetric = settings.progressMetric;
 
-    const landingPages = [
+    const landingPages: NavItemConfig[] = [
         FIXED_NAV_ITEMS[0],
         ...(showCsTab || landingPage === CS_NAV_ITEM.path ? [CS_NAV_ITEM] : []),
         ...FIXED_NAV_ITEMS.slice(1),
-        { label: 'Home', path: '/home', icon: null },
+        { labelKey: 'home', path: '/home', icon: null },
     ];
+
+    async function handleLanguageChange(e: SelectChangeEvent) {
+        const nextLanguage = normalizeLanguage(e.target.value);
+        writeSettingsCache({ language: nextLanguage });
+        const updated = await dbInstance.Settings.update(1, {
+            language: nextLanguage,
+        });
+        if (updated === 0) {
+            await dbInstance.Settings.put({
+                id: 1,
+                ...settings,
+                language: nextLanguage,
+            });
+        }
+    }
 
     async function handleThemeChange(e: SelectChangeEvent) {
         const theme = e.target.value;
@@ -84,6 +113,7 @@ export default function Settings() {
             landingPage: '/home',
             progressMetric: 0,
             theme: 'defaultMui',
+            language: DEFAULT_LANGUAGE,
         };
         writeSettingsCache(defaults);
         await dbInstance.Settings.put(defaults);
@@ -91,16 +121,18 @@ export default function Settings() {
 
     return (
         <Stack sx={{ overflow: 'auto' }}>
-            <Header title="Hier wird gezwirbelt" showHome />
+            <Header title={t.settings.title} showHome />
 
             <TabContentStack>
                 <Stack sx={{ overflow: 'auto', gap: 1 }}>
-                    <SettingsGroup header="Appearance">
+                    <SettingsGroup header={t.settings.appearance}>
                         <FormControl fullWidth>
-                            <InputLabel id="themeLabel">Theme</InputLabel>
+                            <InputLabel id="themeLabel">
+                                {t.settings.theme}
+                            </InputLabel>
                             <Select
                                 labelId="themeLabel"
-                                label="Theme"
+                                label={t.settings.theme}
                                 value={currentTheme}
                                 onChange={handleThemeChange}
                             >
@@ -142,7 +174,9 @@ export default function Settings() {
                                                     }}
                                                 />
                                             </Box>
-                                            <span>{config.name}</span>
+                                            <span>
+                                                {t.themes[key] ?? config.name}
+                                            </span>
                                         </Stack>
                                     </MenuItem>
                                 ))}
@@ -150,7 +184,25 @@ export default function Settings() {
                         </FormControl>
                     </SettingsGroup>
 
-                    <SettingsGroup header="General">
+                    <SettingsGroup header={t.settings.general}>
+                        <FormControl fullWidth>
+                            <InputLabel id="languageLabel">
+                                {t.settings.language}
+                            </InputLabel>
+                            <Select
+                                labelId="languageLabel"
+                                label={t.settings.language}
+                                value={language}
+                                onChange={handleLanguageChange}
+                            >
+                                {SUPPORTED_LANGUAGES.map((lang) => (
+                                    <MenuItem key={lang.code} value={lang.code}>
+                                        {lang.nativeLabel}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
+
                         <FormControlLabel
                             control={
                                 <Switch
@@ -158,24 +210,24 @@ export default function Settings() {
                                     onChange={toggleBigScreen}
                                 />
                             }
-                            label="Small Screen Mode"
+                            label={t.settings.smallScreenMode}
                         />
                     </SettingsGroup>
 
-                    <SettingsGroup header="Navigation">
+                    <SettingsGroup header={t.settings.navigation}>
                         <FormControl>
                             <InputLabel id="landingPageLabel">
-                                Landing Page
+                                {t.settings.landingPage}
                             </InputLabel>
                             <Select
-                                label="Landing Page"
+                                label={t.settings.landingPage}
                                 labelId="landingPageLabel"
                                 value={landingPage}
                                 onChange={handleLandingPageSelect}
                             >
                                 {landingPages.map((item) => (
                                     <MenuItem key={item.path} value={item.path}>
-                                        {item.label}
+                                        {t.nav[item.labelKey]}
                                     </MenuItem>
                                 ))}
                             </Select>
@@ -188,7 +240,7 @@ export default function Settings() {
                                     onChange={toggleDbViewer}
                                 />
                             }
-                            label="Show Database Viewer"
+                            label={t.settings.showDbViewer}
                         />
 
                         <FormControlLabel
@@ -198,18 +250,18 @@ export default function Settings() {
                                     onChange={toggleCsTab}
                                 />
                             }
-                            label="Show CS Tab"
+                            label={t.settings.showCsTab}
                         />
                     </SettingsGroup>
 
-                    <SettingsGroup header="Tab - Training">
+                    <SettingsGroup header={t.settings.tabTraining}>
                         <FormControl>
                             <InputLabel id="progressMetricLabel">
-                                Progress Metric
+                                {t.settings.progressMetric}
                             </InputLabel>
                             <Select
                                 value={progressMetric}
-                                label="Progress Metric"
+                                label={t.settings.progressMetric}
                                 labelId="progressMetricLabel"
                                 onChange={(e) =>
                                     handleProgressMetricChange(
@@ -226,8 +278,10 @@ export default function Settings() {
                         </FormControl>
                     </SettingsGroup>
 
-                    <SettingsGroup header="Tab - Settings">
-                        <Button onClick={setupSettings}>Revert Settings</Button>
+                    <SettingsGroup header={t.settings.tabSettings}>
+                        <Button onClick={setupSettings}>
+                            {t.settings.resetSettings}
+                        </Button>
                     </SettingsGroup>
                 </Stack>
             </TabContentStack>

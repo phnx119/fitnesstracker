@@ -2,11 +2,11 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function createPlanAndOpenMachineSelect(page: Page, planName: string) {
     await page.goto('/training/plans');
-    await page.getByRole('button', { name: 'Create Plan' }).click();
+    await page.getByRole('button', { name: 'Plan erstellen' }).click();
 
     await expect(page).toHaveURL(/\/training\/plans\/createPlan/);
     await page.getByLabel('Name').fill(planName);
-    await page.getByRole('button', { name: 'Save' }).click();
+    await page.getByRole('button', { name: 'Speichern' }).click();
 
     await expect(page).toHaveURL(/\/training\/plans$/);
     await page.getByText(planName, { exact: true }).click();

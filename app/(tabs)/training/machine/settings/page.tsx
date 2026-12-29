@@ -7,7 +7,7 @@ export default function MachineSettingsPage() {
     return (
         <Suspense
             fallback={
-                <TrainingContainer title="Edit Machine">
+                <TrainingContainer title="">
                     <FormSettingsSkeleton />
                 </TrainingContainer>
             }

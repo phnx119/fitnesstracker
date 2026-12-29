@@ -1,6 +1,11 @@
+'use client';
+
+import { useI18n } from '@/lib/useI18n';
 import { CircularProgress, Stack, Typography } from '@mui/material';
 
 export default function GlobalLoading() {
+    const { t } = useI18n();
+
     return (
         <Stack
             role="status"
@@ -17,7 +22,7 @@ export default function GlobalLoading() {
         >
             <CircularProgress size={32} />
             <Typography variant="caption" color="text.secondary">
-                Loading...
+                {t.common.loading}
             </Typography>
         </Stack>
     );

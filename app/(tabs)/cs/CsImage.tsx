@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/useI18n';
 import LMBIcon from '@/public/inputIcons/LMBIcon.webp';
 import LMBRMBIcon from '@/public/inputIcons/LMBRMBIcon.webp';
 import RMBIcon from '@/public/inputIcons/RMBIcon.webp';
@@ -29,6 +30,7 @@ export default function CsImage({
     noContainer?: boolean;
     priority?: boolean;
 }) {
+    const { t } = useI18n();
     const mouseIcon = lmb ? (rmb ? LMBRMBIcon : LMBIcon) : RMBIcon;
     const infoBgColor = '#00000090';
 
@@ -47,7 +49,7 @@ export default function CsImage({
                 </Typography>
             )}
             <Image
-                alt="image"
+                alt={t.cs.lineupImageAlt}
                 src={src}
                 fill
                 priority={priority}
@@ -66,7 +68,11 @@ export default function CsImage({
                     }}
                 >
                     {(lmb || rmb) && (
-                        <Image alt="image" src={mouseIcon} height={15} />
+                        <Image
+                            alt={t.cs.inputIconAlt}
+                            src={mouseIcon}
+                            height={15}
+                        />
                     )}
                     {jump && (
                         <IconTagsChevronUp

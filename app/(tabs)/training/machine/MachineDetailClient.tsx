@@ -2,7 +2,9 @@
 
 import { MachineDetailSkeleton } from '@/components/Skeletons';
 import { dbInstance, Row } from '@/database/db';
+import { getMachineDisplayName } from '@/lib/exercisePresets';
 import { useAppSettings } from '@/lib/settingsCache';
+import { useI18n } from '@/lib/useI18n';
 import { Settings } from '@mui/icons-material';
 import { Divider, IconButton, Stack, Typography } from '@mui/material';
 import {
@@ -35,6 +37,7 @@ function createSessionForMachine(machineId: number) {
 export default function MachineDetailClient() {
     const searchParams = useSearchParams();
     const { settings } = useAppSettings();
+    const { language, t } = useI18n();
 
     const machineId = Number(searchParams.get('id'));
     const hasValidId = Number.isFinite(machineId) && machineId > 0;
@@ -180,11 +183,11 @@ export default function MachineDetailClient() {
 
     return (
         <TrainingContainer
-            title={machine?.name ?? ''}
+            title={machine ? getMachineDisplayName(machine, language) : ''}
             headerButtons={
                 hasValidId ? (
                     <Link href={`/training/machine/settings?id=${machineId}`}>
-                        <IconButton>
+                        <IconButton aria-label={t.exercises.settingsAria}>
                             <Settings />
                         </IconButton>
                     </Link>
@@ -195,7 +198,7 @@ export default function MachineDetailClient() {
                 <MachineDetailSkeleton bigScreenMode={settings.bigScreenMode} />
             ) : machine === null ? (
                 <Typography color="text.secondary" sx={{ p: 2 }}>
-                    Übung nicht gefunden.
+                    {t.exercises.notFound}
                 </Typography>
             ) : (
                 <>
@@ -224,21 +227,33 @@ export default function MachineDetailClient() {
                             gap: 1,
                         }}
                     >
-                        <IconButton onClick={removeSession}>
+                        <IconButton
+                            aria-label={t.exercises.deleteSessionAria}
+                            onClick={removeSession}
+                        >
                             <IconTableMinus size="32" />
                         </IconButton>
 
-                        <IconButton onClick={addSession}>
+                        <IconButton
+                            aria-label={t.exercises.addSessionAria}
+                            onClick={addSession}
+                        >
                             <IconTablePlus size="32" />
                         </IconButton>
 
                         <Divider orientation="vertical" sx={{ mx: 1 }} />
 
-                        <IconButton onClick={removeSet}>
+                        <IconButton
+                            aria-label={t.exercises.removeSetAria}
+                            onClick={removeSet}
+                        >
                             <IconGraphOff size="35" />
                         </IconButton>
 
-                        <IconButton onClick={addSet}>
+                        <IconButton
+                            aria-label={t.exercises.addSetAria}
+                            onClick={addSet}
+                        >
                             <IconGraph size="35" />
                         </IconButton>
                     </Stack>

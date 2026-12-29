@@ -2,6 +2,8 @@
 
 import { BlobImage } from '@/components/BlobImage';
 import { Row } from '@/database/db';
+import { getMachineDisplayName } from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { CheckBox } from '@mui/icons-material';
 import {
     ImageList,
@@ -22,6 +24,9 @@ const MachineItem = React.memo(function MachineItem({
     isSelected: boolean;
     onClick: (machine: Row<'Machine'>) => void;
 }) {
+    const { language } = useI18n();
+    const displayName = getMachineDisplayName(item, language);
+
     const handleClick = useCallback(() => {
         onClick(item);
     }, [onClick, item]);
@@ -46,7 +51,7 @@ const MachineItem = React.memo(function MachineItem({
                 <BlobImage
                     blob={item.imageBlob}
                     src={item.imageUrl}
-                    alt={item.name}
+                    alt={displayName}
                     cacheKey={`machine-${item.id}`}
                     priority={index < 2}
                 />
@@ -67,7 +72,7 @@ const MachineItem = React.memo(function MachineItem({
                     </Stack>
                 )}
 
-                <ImageListItemBar title={item.name} />
+                <ImageListItemBar title={displayName} />
             </ImageListItem>
         </Stack>
     );

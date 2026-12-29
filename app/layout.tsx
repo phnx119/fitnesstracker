@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('ft-theme-paint');if(!raw)return;var p=JSON.parse(raw);if(!p||typeof p!=='object')return;var r=document.documentElement;if(p.mode)r.style.colorScheme=p.mode;if(p.bg){r.style.backgroundColor=p.bg;r.style.setProperty('--app-bg',p.bg);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',p.bg);}if(p.paper)r.style.setProperty('--app-paper',p.paper);if(p.text){r.style.color=p.text;r.style.setProperty('--app-text',p.text);}if(p.primary)r.style.setProperty('--app-primary',p.primary);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var r=document.documentElement;var sRaw=localStorage.getItem('ft-settings-cache');if(sRaw){var s=JSON.parse(sRaw);if(s&&typeof s==='object'&&(s.language==='de'||s.language==='en')){r.lang=s.language;}}var raw=localStorage.getItem('ft-theme-paint');if(!raw)return;var p=JSON.parse(raw);if(!p||typeof p!=='object')return;if(p.mode)r.style.colorScheme=p.mode;if(p.bg){r.style.backgroundColor=p.bg;r.style.setProperty('--app-bg',p.bg);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',p.bg);}if(p.paper)r.style.setProperty('--app-paper',p.paper);if(p.text){r.style.color=p.text;r.style.setProperty('--app-text',p.text);}if(p.primary)r.style.setProperty('--app-primary',p.primary);}catch(e){}})();`;
 
 export default function RootLayout({
     children,
@@ -33,7 +33,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="h-full w-full" suppressHydrationWarning>
+        <html lang="de" className="h-full w-full" suppressHydrationWarning>
             <head>
                 <meta name="color-scheme" content="dark light" />
                 <script

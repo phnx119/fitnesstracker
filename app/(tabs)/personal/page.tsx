@@ -3,6 +3,7 @@
 import Header from '@/components/Header';
 import TabContentStack from '@/components/TabContentStack';
 import { dbInstance } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Box, Collapse, IconButton, Stack, Typography } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -10,6 +11,7 @@ import { useEffect, useState } from 'react';
 import PersonalBiografieCard from './PersonalBiografieCard';
 
 export default function ExercisePage() {
+    const { t } = useI18n();
     const [expanded, setExpanded] = useState(false);
     const personalData = useLiveQuery(() => dbInstance.PersonalData.get(1));
     //mausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmaus
@@ -44,17 +46,17 @@ export default function ExercisePage() {
     //mausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmausmaus
     return (
         <>
-            <Header title="Ich war mal so frei" showHome />
+            <Header title={t.personal.title} showHome />
             <TabContentStack sx={{ gap: 1, overflow: 'auto' }}>
                 <Stack direction="row">
                     <Box sx={{ flex: 1 }} />
-                    <Typography>Overview</Typography>
+                    <Typography>{t.personal.overview}</Typography>
                     <Box sx={{ flex: 1 }} />
                 </Stack>
                 <Stack sx={{ overflow: 'auto', gap: 1 }}>
                     <Stack direction="row">
                         <Typography variant="h6">
-                            Show Biometric Data
+                            {t.personal.showBiometricData}
                         </Typography>
                         <IconButton onClick={() => setExpanded(!expanded)}>
                             <ExpandMoreIcon
@@ -70,22 +72,22 @@ export default function ExercisePage() {
                     <Collapse in={expanded}>
                         <Stack sx={{ gap: 1 }}>
                             <PersonalBiografieCard
-                                label={'Body Weight'}
+                                label={t.personal.bodyWeight}
                                 attName="bodyWeight"
                                 bioValue={personalData?.bodyWeight}
                             />
                             <PersonalBiografieCard
-                                label={'Body Height'}
+                                label={t.personal.bodyHeight}
                                 attName="bodyHeight"
                                 bioValue={personalData?.bodyHeight}
                             />
                             <PersonalBiografieCard
-                                label={'Body Fat'}
+                                label={t.personal.bodyFat}
                                 attName="bodyFat"
                                 bioValue={personalData?.bodyFat}
                             />
                             <PersonalBiografieCard
-                                label={'Target Weight'}
+                                label={t.personal.targetWeight}
                                 attName="targetWeight"
                                 bioValue={personalData?.targetWeight}
                             />
@@ -94,13 +96,15 @@ export default function ExercisePage() {
                 </Stack>
                 <Stack>
                     <Box>
-                        <Typography>Kalorie graph Placeholder</Typography>
+                        <Typography>
+                            {t.personal.calorieGraphPlaceholder}
+                        </Typography>
                     </Box>
                 </Stack>
                 <Stack>
                     <Box>
                         <Typography>
-                            Kalorie subpage access / rerouting
+                            {t.personal.calorieSubpagePlaceholder}
                         </Typography>
                     </Box>
                 </Stack>

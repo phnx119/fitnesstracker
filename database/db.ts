@@ -1,8 +1,9 @@
 import { EXERCISE_PRESETS, normalizeSearchText } from '@/lib/exercisePresets';
+import { DEFAULT_LANGUAGE, type Language } from '@/lib/i18n';
 import Dexie, { type EntityTable } from 'dexie';
 
 // INCREMENT AFTER EVERY SCHEMA CHANGE
-const version = 17;
+const version = 18;
 
 // tableName: { rowName: defaultValue as type }
 // id is added automatically
@@ -15,6 +16,7 @@ const schemaDefinition = {
         landingPage: { default: '' as string, index: false },
         progressMetric: { default: 1 as number, index: false },
         theme: { default: 'dark' as string, index: false },
+        language: { default: DEFAULT_LANGUAGE as Language, index: false },
     },
     Machine: {
         name: { default: 'Mausmaschine' as string, index: true },
@@ -129,6 +131,15 @@ class FitnessDatabase extends Dexie {
                 if (presetsToAdd.length > 0) {
                     await machineTable.bulkAdd(presetsToAdd);
                 }
+
+                const settingsTable = tx.table('Settings');
+                const existingSettings = (await settingsTable.get(1)) as
+                    { language?: string } | undefined;
+                if (existingSettings && !existingSettings.language) {
+                    await settingsTable.update(1, {
+                        language: DEFAULT_LANGUAGE,
+                    });
+                }
             });
 
         this.on('populate', (tx) => {
@@ -138,6 +149,7 @@ class FitnessDatabase extends Dexie {
                 showCsTab: false,
                 landingPage: '/training/plans',
                 theme: 'defaultMui',
+                language: DEFAULT_LANGUAGE,
             });
 
             tx.table('Machine').bulkAdd(

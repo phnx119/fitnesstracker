@@ -1,9 +1,12 @@
+import type { Language } from '@/lib/i18n';
+
 export type ExerciseCategory =
     'Brust' | 'Rücken' | 'Schultern' | 'Beine' | 'Bizeps' | 'Trizeps' | 'Bauch';
 
 export interface ExercisePreset {
     id: string;
     name: string;
+    nameEn: string;
     category: ExerciseCategory;
     image: string;
     aliases: string[];
@@ -19,11 +22,39 @@ export const EXERCISE_CATEGORIES: readonly ExerciseCategory[] = [
     'Bauch',
 ] as const;
 
+export const EXERCISE_CATEGORY_LABELS: Record<
+    ExerciseCategory,
+    Record<Language, string>
+> = {
+    Brust: { de: 'Brust', en: 'Chest' },
+    Rücken: { de: 'Rücken', en: 'Back' },
+    Schultern: { de: 'Schultern', en: 'Shoulders' },
+    Beine: { de: 'Beine', en: 'Legs' },
+    Bizeps: { de: 'Bizeps', en: 'Biceps' },
+    Trizeps: { de: 'Trizeps', en: 'Triceps' },
+    Bauch: { de: 'Bauch', en: 'Abs' },
+};
+
+export function getCategoryLabel(
+    category: ExerciseCategory,
+    language: Language,
+): string {
+    return EXERCISE_CATEGORY_LABELS[category]?.[language] ?? category;
+}
+
+export function getPresetName(
+    preset: ExercisePreset,
+    language: Language,
+): string {
+    return language === 'en' ? preset.nameEn : preset.name;
+}
+
 export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     // Brust
     {
         id: 'bankdruecken',
         name: 'Bankdrücken',
+        nameEn: 'Bench Press',
         category: 'Brust',
         image: '/exercisePresets/bankdruecken.svg',
         aliases: ['bench press', 'flachbank', 'langhantel', 'chest', 'brust'],
@@ -31,6 +62,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'schraegbankdruecken',
         name: 'Schrägbankdrücken',
+        nameEn: 'Incline Bench Press',
         category: 'Brust',
         image: '/exercisePresets/schraegbankdruecken.svg',
         aliases: ['incline bench press', 'obere brust', 'incline', 'brust'],
@@ -38,6 +70,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kurzhantel-bankdruecken',
         name: 'Kurzhantel-Bankdrücken',
+        nameEn: 'Dumbbell Bench Press',
         category: 'Brust',
         image: '/exercisePresets/kurzhantel-bankdruecken.svg',
         aliases: [
@@ -50,6 +83,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kurzhantel-schraegbankdruecken',
         name: 'Kurzhantel-Schrägbankdrücken',
+        nameEn: 'Incline Dumbbell Press',
         category: 'Brust',
         image: '/exercisePresets/kurzhantel-schraegbankdruecken.svg',
         aliases: [
@@ -64,6 +98,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'brustpresse',
         name: 'Brustpresse',
+        nameEn: 'Chest Press',
         category: 'Brust',
         image: '/exercisePresets/brustpresse.svg',
         aliases: ['chest press', 'maschine', 'brust'],
@@ -71,6 +106,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'schraegbank-brustpresse',
         name: 'Schrägbank-Brustpresse',
+        nameEn: 'Incline Chest Press',
         category: 'Brust',
         image: '/exercisePresets/schraegbank-brustpresse.svg',
         aliases: [
@@ -85,6 +121,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'butterfly',
         name: 'Butterfly',
+        nameEn: 'Pec Deck',
         category: 'Brust',
         image: '/exercisePresets/butterfly.svg',
         aliases: ['pec deck', 'fliegende', 'chest fly', 'brust'],
@@ -92,6 +129,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kabelzug-fliegende',
         name: 'Kabelzug Fliegende',
+        nameEn: 'Cable Crossover',
         category: 'Brust',
         image: '/exercisePresets/kabelzug-fliegende.svg',
         aliases: ['cable crossover', 'cable fly', 'kabel', 'brust'],
@@ -99,6 +137,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'dips',
         name: 'Dips',
+        nameEn: 'Dips',
         category: 'Brust',
         image: '/exercisePresets/dips.svg',
         aliases: ['barren', 'brustdips', 'trizeps', 'brust'],
@@ -106,6 +145,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'liegestuetze',
         name: 'Liegestütze',
+        nameEn: 'Push-Ups',
         category: 'Brust',
         image: '/exercisePresets/liegestuetze.svg',
         aliases: ['push ups', 'pushups', 'eigengewicht', 'bodyweight', 'brust'],
@@ -115,6 +155,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'latzug',
         name: 'Latzug',
+        nameEn: 'Lat Pulldown',
         category: 'Rücken',
         image: '/exercisePresets/latzug.svg',
         aliases: ['lat pulldown', 'latissimus', 'kabelzug', 'rücken'],
@@ -122,6 +163,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'enger-latzug',
         name: 'Enger Latzug',
+        nameEn: 'Close-Grip Lat Pulldown',
         category: 'Rücken',
         image: '/exercisePresets/enger-latzug.svg',
         aliases: [
@@ -136,6 +178,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'klimmzuege',
         name: 'Klimmzüge',
+        nameEn: 'Pull-Ups',
         category: 'Rücken',
         image: '/exercisePresets/klimmzuege.svg',
         aliases: ['pull ups', 'pullups', 'chin ups', 'lat', 'rücken'],
@@ -143,6 +186,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'rudern-kabelzug',
         name: 'Rudern am Kabelzug',
+        nameEn: 'Seated Cable Row',
         category: 'Rücken',
         image: '/exercisePresets/rudern-kabelzug.svg',
         aliases: [
@@ -155,6 +199,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'rudermaschine',
         name: 'Rudermaschine',
+        nameEn: 'Seated Row Machine',
         category: 'Rücken',
         image: '/exercisePresets/rudermaschine.svg',
         aliases: ['chest supported row', 'machine row', 't-bar', 'rücken'],
@@ -162,6 +207,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 't-bar-rudern',
         name: 'T-Bar Rudern',
+        nameEn: 'T-Bar Row',
         category: 'Rücken',
         image: '/exercisePresets/t-bar-rudern.svg',
         aliases: [
@@ -175,6 +221,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'langhantelrudern',
         name: 'Langhantelrudern',
+        nameEn: 'Barbell Row',
         category: 'Rücken',
         image: '/exercisePresets/langhantelrudern.svg',
         aliases: [
@@ -187,6 +234,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kurzhantelrudern',
         name: 'Kurzhantelrudern',
+        nameEn: 'Dumbbell Row',
         category: 'Rücken',
         image: '/exercisePresets/kurzhantelrudern.svg',
         aliases: ['dumbbell row', 'einarmiges rudern', 'kh rudern', 'rücken'],
@@ -194,6 +242,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'ueberzuege-kabelzug',
         name: 'Überzüge am Kabelzug',
+        nameEn: 'Straight-Arm Pulldown',
         category: 'Rücken',
         image: '/exercisePresets/ueberzuege-kabelzug.svg',
         aliases: [
@@ -208,6 +257,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kreuzheben',
         name: 'Kreuzheben',
+        nameEn: 'Deadlift',
         category: 'Rücken',
         image: '/exercisePresets/kreuzheben.svg',
         aliases: ['deadlift', 'unterer rücken', 'langhantel', 'rücken'],
@@ -215,6 +265,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'rueckenstrecker',
         name: 'Rückenstrecker',
+        nameEn: 'Back Extension',
         category: 'Rücken',
         image: '/exercisePresets/rueckenstrecker.svg',
         aliases: ['hyperextensions', 'back extension', 'unterer rücken'],
@@ -224,6 +275,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'schulterdruecken',
         name: 'Schulterdrücken',
+        nameEn: 'Overhead Press',
         category: 'Schultern',
         image: '/exercisePresets/schulterdruecken.svg',
         aliases: [
@@ -237,6 +289,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kurzhantel-schulterdruecken',
         name: 'Kurzhantel-Schulterdrücken',
+        nameEn: 'Dumbbell Shoulder Press',
         category: 'Schultern',
         image: '/exercisePresets/kurzhantel-schulterdruecken.svg',
         aliases: ['dumbbell shoulder press', 'kh schulterdrücken', 'schulter'],
@@ -244,6 +297,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'schulterpresse',
         name: 'Schulterpresse',
+        nameEn: 'Shoulder Press Machine',
         category: 'Schultern',
         image: '/exercisePresets/schulterpresse.svg',
         aliases: [
@@ -257,6 +311,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'seitheben',
         name: 'Seitheben',
+        nameEn: 'Lateral Raise',
         category: 'Schultern',
         image: '/exercisePresets/seitheben.svg',
         aliases: [
@@ -269,6 +324,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'seitheben-maschine',
         name: 'Seitheben-Maschine',
+        nameEn: 'Lateral Raise Machine',
         category: 'Schultern',
         image: '/exercisePresets/seitheben-maschine.svg',
         aliases: [
@@ -282,6 +338,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'seitheben-kabelzug',
         name: 'Seitheben am Kabelzug',
+        nameEn: 'Cable Lateral Raise',
         category: 'Schultern',
         image: '/exercisePresets/seitheben-kabelzug.svg',
         aliases: [
@@ -295,6 +352,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'reverse-butterfly',
         name: 'Reverse Butterfly',
+        nameEn: 'Rear Delt Fly',
         category: 'Schultern',
         image: '/exercisePresets/reverse-butterfly.svg',
         aliases: [
@@ -307,6 +365,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'face-pulls',
         name: 'Face Pulls',
+        nameEn: 'Face Pulls',
         category: 'Schultern',
         image: '/exercisePresets/face-pulls.svg',
         aliases: ['hintere schulter', 'kabelzug', 'rotatoren', 'schulter'],
@@ -314,6 +373,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'frontheben',
         name: 'Frontheben',
+        nameEn: 'Front Raise',
         category: 'Schultern',
         image: '/exercisePresets/frontheben.svg',
         aliases: ['front raise', 'vordere schulter', 'schulter'],
@@ -321,6 +381,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'shrugs',
         name: 'Shrugs',
+        nameEn: 'Shrugs',
         category: 'Schultern',
         image: '/exercisePresets/shrugs.svg',
         aliases: ['nackenziehen', 'trapezius', 'nacken', 'schulter'],
@@ -330,6 +391,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kniebeugen',
         name: 'Kniebeugen',
+        nameEn: 'Squats',
         category: 'Beine',
         image: '/exercisePresets/kniebeugen.svg',
         aliases: ['squats', 'back squat', 'langhantel', 'quadrizeps', 'beine'],
@@ -337,6 +399,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'multipresse-kniebeugen',
         name: 'Multipresse Kniebeugen',
+        nameEn: 'Smith Machine Squat',
         category: 'Beine',
         image: '/exercisePresets/multipresse-kniebeugen.svg',
         aliases: [
@@ -350,6 +413,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'beinpresse',
         name: 'Beinpresse',
+        nameEn: 'Leg Press',
         category: 'Beine',
         image: '/exercisePresets/beinpresse.svg',
         aliases: ['leg press', '45 grad', 'quadrizeps', 'beine'],
@@ -357,6 +421,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'hackenschmidt',
         name: 'Hackenschmidt',
+        nameEn: 'Hack Squat',
         category: 'Beine',
         image: '/exercisePresets/hackenschmidt.svg',
         aliases: ['hack squat', 'kniebeugenmaschine', 'quadrizeps', 'beine'],
@@ -364,6 +429,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'beinstrecker',
         name: 'Beinstrecker',
+        nameEn: 'Leg Extension',
         category: 'Beine',
         image: '/exercisePresets/beinstrecker.svg',
         aliases: ['leg extension', 'quadrizeps', 'oberschenkel', 'beine'],
@@ -371,6 +437,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'beinbeuger',
         name: 'Beinbeuger',
+        nameEn: 'Leg Curl',
         category: 'Beine',
         image: '/exercisePresets/beinbeuger.svg',
         aliases: ['leg curl', 'hamstrings', 'beinbizeps', 'beine'],
@@ -378,6 +445,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'beinbeuger-sitzend',
         name: 'Beinbeuger sitzend',
+        nameEn: 'Seated Leg Curl',
         category: 'Beine',
         image: '/exercisePresets/beinbeuger-sitzend.svg',
         aliases: [
@@ -392,6 +460,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'rumaenisches-kreuzheben',
         name: 'Rumänisches Kreuzheben',
+        nameEn: 'Romanian Deadlift',
         category: 'Beine',
         image: '/exercisePresets/rumaenisches-kreuzheben.svg',
         aliases: ['rdl', 'romanian deadlift', 'hamstrings', 'po', 'beine'],
@@ -399,6 +468,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'ausfallschritte',
         name: 'Ausfallschritte',
+        nameEn: 'Lunges',
         category: 'Beine',
         image: '/exercisePresets/ausfallschritte.svg',
         aliases: ['lunges', 'walking lunges', 'po', 'beine'],
@@ -406,6 +476,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'bulgarian-split-squats',
         name: 'Bulgarian Split Squats',
+        nameEn: 'Bulgarian Split Squats',
         category: 'Beine',
         image: '/exercisePresets/bulgarian-split-squats.svg',
         aliases: ['split squat', 'einbeinige kniebeugen', 'po', 'beine'],
@@ -413,6 +484,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'hip-thrust',
         name: 'Hip Thrust',
+        nameEn: 'Hip Thrust',
         category: 'Beine',
         image: '/exercisePresets/hip-thrust.svg',
         aliases: ['glute bridge', 'hüftheben', 'po', 'gesäß', 'beine'],
@@ -420,6 +492,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'glute-kickbacks',
         name: 'Glute Kickbacks',
+        nameEn: 'Glute Kickbacks',
         category: 'Beine',
         image: '/exercisePresets/glute-kickbacks.svg',
         aliases: [
@@ -434,6 +507,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'abduktoren',
         name: 'Abduktoren',
+        nameEn: 'Hip Abduction',
         category: 'Beine',
         image: '/exercisePresets/abduktoren.svg',
         aliases: ['hip abduction', 'äußere oberschenkel', 'po', 'beine'],
@@ -441,6 +515,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'adduktoren',
         name: 'Adduktoren',
+        nameEn: 'Hip Adduction',
         category: 'Beine',
         image: '/exercisePresets/adduktoren.svg',
         aliases: ['hip adduction', 'innere oberschenkel', 'beine'],
@@ -448,6 +523,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'wadenheben',
         name: 'Wadenheben',
+        nameEn: 'Calf Raise',
         category: 'Beine',
         image: '/exercisePresets/wadenheben.svg',
         aliases: ['calf raise', 'waden', 'beine'],
@@ -455,6 +531,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'wadenheben-sitzend',
         name: 'Wadenheben sitzend',
+        nameEn: 'Seated Calf Raise',
         category: 'Beine',
         image: '/exercisePresets/wadenheben-sitzend.svg',
         aliases: [
@@ -470,6 +547,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'bizepscurls',
         name: 'Bizepscurls',
+        nameEn: 'Bicep Curls',
         category: 'Bizeps',
         image: '/exercisePresets/bizepscurls.svg',
         aliases: [
@@ -483,6 +561,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'hammercurls',
         name: 'Hammercurls',
+        nameEn: 'Hammer Curls',
         category: 'Bizeps',
         image: '/exercisePresets/hammercurls.svg',
         aliases: ['hammer curls', 'unterarm', 'arme', 'bizeps'],
@@ -490,6 +569,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'preacher-curls',
         name: 'Preacher Curls',
+        nameEn: 'Preacher Curls',
         category: 'Bizeps',
         image: '/exercisePresets/preacher-curls.svg',
         aliases: [
@@ -503,6 +583,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'bizeps-maschine',
         name: 'Bizeps-Maschine',
+        nameEn: 'Bicep Curl Machine',
         category: 'Bizeps',
         image: '/exercisePresets/bizeps-maschine.svg',
         aliases: [
@@ -518,6 +599,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kabelcurls',
         name: 'Kabelcurls',
+        nameEn: 'Cable Curls',
         category: 'Bizeps',
         image: '/exercisePresets/kabelcurls.svg',
         aliases: ['cable curls', 'kabelzug', 'arme', 'bizeps'],
@@ -525,6 +607,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'schraegbank-curls',
         name: 'Schrägbank-Curls',
+        nameEn: 'Incline Dumbbell Curls',
         category: 'Bizeps',
         image: '/exercisePresets/schraegbank-curls.svg',
         aliases: [
@@ -538,6 +621,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'konzentrationscurls',
         name: 'Konzentrationscurls',
+        nameEn: 'Concentration Curls',
         category: 'Bizeps',
         image: '/exercisePresets/konzentrationscurls.svg',
         aliases: [
@@ -553,6 +637,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'trizepsdruecken-kabelzug',
         name: 'Trizepsdrücken am Kabelzug',
+        nameEn: 'Triceps Pushdown',
         category: 'Trizeps',
         image: '/exercisePresets/trizepsdruecken-kabelzug.svg',
         aliases: [
@@ -566,6 +651,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'trizeps-maschine',
         name: 'Trizeps-Maschine',
+        nameEn: 'Triceps Extension Machine',
         category: 'Trizeps',
         image: '/exercisePresets/trizeps-maschine.svg',
         aliases: [
@@ -583,6 +669,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'dip-maschine',
         name: 'Dip-Maschine',
+        nameEn: 'Seated Dip Machine',
         category: 'Trizeps',
         image: '/exercisePresets/dip-maschine.svg',
         aliases: [
@@ -598,6 +685,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'french-press',
         name: 'French Press',
+        nameEn: 'French Press',
         category: 'Trizeps',
         image: '/exercisePresets/french-press.svg',
         aliases: [
@@ -611,6 +699,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'trizeps-ueberkopf',
         name: 'Trizeps Überkopfdrücken',
+        nameEn: 'Overhead Triceps Extension',
         category: 'Trizeps',
         image: '/exercisePresets/trizeps-ueberkopf.svg',
         aliases: ['overhead triceps extension', 'kabelzug', 'arme', 'trizeps'],
@@ -618,6 +707,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'trizeps-kickbacks',
         name: 'Trizeps-Kickbacks',
+        nameEn: 'Triceps Kickbacks',
         category: 'Trizeps',
         image: '/exercisePresets/trizeps-kickbacks.svg',
         aliases: [
@@ -632,6 +722,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'enges-bankdruecken',
         name: 'Enges Bankdrücken',
+        nameEn: 'Close-Grip Bench Press',
         category: 'Trizeps',
         image: '/exercisePresets/enges-bankdruecken.svg',
         aliases: [
@@ -647,6 +738,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'bauchpresse',
         name: 'Bauchpresse',
+        nameEn: 'Ab Crunch Machine',
         category: 'Bauch',
         image: '/exercisePresets/bauchpresse.svg',
         aliases: [
@@ -661,6 +753,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'kabel-crunches',
         name: 'Kabel-Crunches',
+        nameEn: 'Cable Crunches',
         category: 'Bauch',
         image: '/exercisePresets/kabel-crunches.svg',
         aliases: [
@@ -676,6 +769,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'beinheben',
         name: 'Beinheben',
+        nameEn: 'Leg Raise',
         category: 'Bauch',
         image: '/exercisePresets/beinheben.svg',
         aliases: ['leg raise', 'hanging leg raise', 'abs', 'core', 'bauch'],
@@ -683,6 +777,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'torso-rotation',
         name: 'Torso-Rotation',
+        nameEn: 'Rotary Torso',
         category: 'Bauch',
         image: '/exercisePresets/torso-rotation.svg',
         aliases: [
@@ -699,6 +794,7 @@ export const EXERCISE_PRESETS: readonly ExercisePreset[] = [
     {
         id: 'plank',
         name: 'Plank',
+        nameEn: 'Plank',
         category: 'Bauch',
         image: '/exercisePresets/plank.svg',
         aliases: ['unterarmstütz', 'abs', 'core', 'bauch'],
@@ -714,6 +810,20 @@ export function getExercisePresetById(
 ): ExercisePreset | undefined {
     if (!presetId) return undefined;
     return PRESET_MAP.get(presetId);
+}
+
+export function getMachineDisplayName(
+    machine: { name: string; presetId?: string },
+    language: Language,
+): string {
+    const preset = getExercisePresetById(machine.presetId);
+    if (
+        preset &&
+        (machine.name === preset.name || machine.name === preset.nameEn)
+    ) {
+        return getPresetName(preset, language);
+    }
+    return machine.name;
 }
 
 export function normalizeSearchText(input: string): string {
@@ -739,8 +849,9 @@ export function matchesPresetSearch(
     const tokens = tokenizeQuery(query);
     if (tokens.length === 0) return true;
 
+    const categoryLabels = EXERCISE_CATEGORY_LABELS[preset.category];
     const haystack = normalizeSearchText(
-        `${preset.name} ${preset.category} ${preset.aliases.join(' ')}`,
+        `${preset.name} ${preset.nameEn} ${categoryLabels.de} ${categoryLabels.en} ${preset.aliases.join(' ')}`,
     );
     return tokens.every((token) => haystack.includes(token));
 }
@@ -753,9 +864,12 @@ export function matchesMachineSearch(
     if (tokens.length === 0) return true;
 
     const preset = getExercisePresetById(machine.presetId);
+    const categoryLabels = preset
+        ? EXERCISE_CATEGORY_LABELS[preset.category]
+        : null;
     const haystack = normalizeSearchText(
         preset
-            ? `${machine.name} ${preset.name} ${preset.category} ${preset.aliases.join(' ')}`
+            ? `${machine.name} ${preset.name} ${preset.nameEn} ${categoryLabels?.de ?? ''} ${categoryLabels?.en ?? ''} ${preset.aliases.join(' ')}`
             : machine.name,
     );
     return tokens.every((token) => haystack.includes(token));

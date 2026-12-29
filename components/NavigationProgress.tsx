@@ -1,10 +1,12 @@
 'use client';
 
+import { useI18n } from '@/lib/useI18n';
 import { Box } from '@mui/material';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 export default function NavigationProgress() {
+    const { t } = useI18n();
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const routeKey = `${pathname}?${searchParams.toString()}`;
@@ -106,7 +108,7 @@ export default function NavigationProgress() {
     return (
         <Box
             role="progressbar"
-            aria-label="Seite wird geladen"
+            aria-label={t.common.loadingPage}
             sx={{
                 position: 'fixed',
                 top: 0,

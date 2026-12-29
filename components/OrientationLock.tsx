@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/useI18n';
 import ScreenRotationIcon from '@mui/icons-material/ScreenRotation';
 import { Box, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
@@ -23,9 +24,8 @@ function isLandscapeDevice(): boolean {
         return orientationType.startsWith('landscape');
     }
 
-    const legacyOrientation = (
-        window as Window & { orientation?: number }
-    ).orientation;
+    const legacyOrientation = (window as Window & { orientation?: number })
+        .orientation;
     if (typeof legacyOrientation === 'number') {
         return Math.abs(legacyOrientation) === 90;
     }
@@ -34,13 +34,14 @@ function isLandscapeDevice(): boolean {
 }
 
 export default function OrientationLock() {
+    const { t } = useI18n();
     const [showRotateOverlay, setShowRotateOverlay] = useState(false);
 
     useEffect(() => {
         const tryLockPortrait = () => {
             if (!isMobilePhone()) return;
-            const orientation = window.screen
-                .orientation as LockableScreenOrientation | undefined;
+            const orientation = window.screen.orientation as
+                LockableScreenOrientation | undefined;
             if (typeof orientation?.lock === 'function') {
                 orientation.lock('portrait').catch(() => {
                     // Not supported (e.g. iOS Safari) or blocked outside standalone/fullscreen
@@ -102,7 +103,7 @@ export default function OrientationLock() {
         >
             <ScreenRotationIcon sx={{ fontSize: 48, color: 'primary.main' }} />
             <Typography variant="h6" component="p">
-                Bitte drehe dein Handy ins Hochformat
+                {t.orientation.rotateToPortrait}
             </Typography>
         </Box>
     );

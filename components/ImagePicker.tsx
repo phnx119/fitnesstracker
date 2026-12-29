@@ -1,6 +1,7 @@
 'use client';
 
 import { SchemaTables, dbInstance } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import {
     AddPhotoAlternate,
     Close,
@@ -44,6 +45,7 @@ export default function ImagePicker({
     dbRowId: number;
     dialog?: boolean;
 }) {
+    const { t } = useI18n();
     const [showDialog, setShowDialog] = useState(false);
     const [compressedBlob, setCompressedBlob] = useState<Blob | null>(null);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -169,7 +171,10 @@ export default function ImagePicker({
             )}
 
             <Stack direction="row" sx={{ gap: 1, justifyContent: 'center' }}>
-                <Button component="label">
+                <Button
+                    component="label"
+                    aria-label={t.imagePicker.chooseFileAria}
+                >
                     <AddPhotoAlternate />
                     <input
                         type="file"
@@ -181,6 +186,7 @@ export default function ImagePicker({
 
                 <Button
                     color="success"
+                    aria-label={t.imagePicker.saveImageAria}
                     onClick={handleSaveClick}
                     disabled={!compressedBlob}
                 >
@@ -189,6 +195,7 @@ export default function ImagePicker({
 
                 <Button
                     color="error"
+                    aria-label={t.imagePicker.deleteImageAria}
                     onClick={handleDeleteClick}
                     disabled={!storedImageUrl}
                 >
@@ -204,14 +211,17 @@ export default function ImagePicker({
                 startIcon={<AddPhotoAlternate />}
                 onClick={() => setShowDialog(true)}
             >
-                Select Image
+                {t.imagePicker.selectImage}
             </Button>
             <Dialog open={showDialog} onClose={closeDialog}>
                 <DialogTitle>
                     <Stack direction="row">
-                        Select an image
+                        {t.imagePicker.selectAnImage}
                         <Box sx={{ flex: 1 }} />
-                        <IconButton onClick={closeDialog}>
+                        <IconButton
+                            aria-label={t.common.close}
+                            onClick={closeDialog}
+                        >
                             <Close />
                         </IconButton>
                     </Stack>

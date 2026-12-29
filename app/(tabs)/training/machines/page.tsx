@@ -8,6 +8,7 @@ import {
     matchesMachineSearch,
     type ExerciseCategory,
 } from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { Button, Stack, Typography } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useRouter } from 'next/navigation';
@@ -16,6 +17,7 @@ import TrainingContainer from '../TrainingContainer';
 import MachineList from './MachineList';
 
 export default function AllMachinesPage() {
+    const { t } = useI18n();
     const router = useRouter();
     const allMachines = useLiveQuery(() => dbInstance.Machine.toArray(), []);
     const [searchQuery, setSearchQuery] = useState('');
@@ -43,7 +45,7 @@ export default function AllMachinesPage() {
     );
 
     return (
-        <TrainingContainer title="All" headerButtons={null}>
+        <TrainingContainer title={t.exercises.allTitle} headerButtons={null}>
             <Stack sx={{ flexShrink: 0, mb: 1 }}>
                 <ExerciseSearchBar
                     query={searchQuery}
@@ -58,11 +60,11 @@ export default function AllMachinesPage() {
                     <MachineListSkeleton />
                 ) : allMachines?.length === 0 ? (
                     <Typography color="text.secondary" sx={{ p: 2 }}>
-                        Noch keine Übungen erstellt.
+                        {t.exercises.empty}
                     </Typography>
                 ) : filteredMachines.length === 0 ? (
                     <Typography color="text.secondary" sx={{ p: 2 }}>
-                        Keine Übungen gefunden.
+                        {t.exercises.noneFound}
                     </Typography>
                 ) : (
                     <MachineList
@@ -75,7 +77,7 @@ export default function AllMachinesPage() {
                 sx={{ flexShrink: 0, mt: 1 }}
                 onClick={() => router.push('/training/machines/createMachine')}
             >
-                Create Machine
+                {t.exercises.createExercise}
             </Button>
         </TrainingContainer>
     );

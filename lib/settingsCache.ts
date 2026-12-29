@@ -1,6 +1,7 @@
 'use client';
 
 import { dbInstance } from '@/database/db';
+import { DEFAULT_LANGUAGE, normalizeLanguage, type Language } from '@/lib/i18n';
 import { THEMES, type ThemeKey } from '@/theme';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
@@ -12,6 +13,7 @@ export interface AppSettings {
     landingPage: string;
     progressMetric: number;
     theme: string;
+    language: Language;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -21,6 +23,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     landingPage: '/training/plans',
     progressMetric: 0,
     theme: 'defaultMui',
+    language: DEFAULT_LANGUAGE,
 };
 
 const SETTINGS_CACHE_KEY = 'ft-settings-cache';
@@ -77,6 +80,13 @@ function applyThemePaint(themeKey: string) {
     }
 }
 
+function applyLanguage(language: Language) {
+    if (typeof document === 'undefined') return;
+    if (document.documentElement.lang !== language) {
+        document.documentElement.lang = language;
+    }
+}
+
 export function getCachedSettings(): Partial<AppSettings> {
     if (typeof window === 'undefined') return {};
     try {
@@ -119,6 +129,10 @@ function getClientSnapshot(): AppSettings {
             typeof cached.theme === 'string' && cached.theme
                 ? cached.theme
                 : DEFAULT_SETTINGS.theme,
+        language:
+            cached.language !== undefined
+                ? normalizeLanguage(cached.language)
+                : DEFAULT_SETTINGS.language,
     };
     return clientSnapshot;
 }
@@ -130,7 +144,8 @@ function areSettingsEqual(a: AppSettings, b: AppSettings): boolean {
         a.bigScreenMode === b.bigScreenMode &&
         a.landingPage === b.landingPage &&
         a.progressMetric === b.progressMetric &&
-        a.theme === b.theme
+        a.theme === b.theme &&
+        a.language === b.language
     );
 }
 
@@ -162,6 +177,10 @@ export function writeSettingsCache(partial: Partial<AppSettings>): void {
             typeof partial.theme === 'string' && partial.theme
                 ? partial.theme
                 : current.theme,
+        language:
+            partial.language !== undefined
+                ? normalizeLanguage(partial.language)
+                : current.language,
     };
 
     try {
@@ -172,6 +191,10 @@ export function writeSettingsCache(partial: Partial<AppSettings>): void {
 
     if (partial.theme !== undefined) {
         applyThemePaint(next.theme);
+    }
+
+    if (partial.language !== undefined) {
+        applyLanguage(next.language);
     }
 
     if (!areSettingsEqual(current, next)) {
@@ -243,11 +266,18 @@ export function useAppSettings(): {
                     ? liveSettings.progressMetric
                     : DEFAULT_SETTINGS.progressMetric,
             theme: liveSettings.theme || DEFAULT_SETTINGS.theme,
+            language:
+                liveSettings.language !== undefined
+                    ? normalizeLanguage(liveSettings.language)
+                    : DEFAULT_SETTINGS.language,
         };
         if (!areSettingsEqual(getClientSnapshot(), normalized)) {
             writeSettingsCache(normalized);
-        } else if (normalized.theme) {
-            applyThemePaint(normalized.theme);
+        } else {
+            if (normalized.theme) {
+                applyThemePaint(normalized.theme);
+            }
+            applyLanguage(normalized.language);
         }
     }, [liveSettings]);
 
@@ -272,6 +302,10 @@ export function useAppSettings(): {
                     ? liveSettings.progressMetric
                     : cached.progressMetric,
             theme: liveSettings.theme || cached.theme,
+            language:
+                liveSettings.language !== undefined
+                    ? normalizeLanguage(liveSettings.language)
+                    : cached.language,
         };
     }, [liveSettings, cached]);
 

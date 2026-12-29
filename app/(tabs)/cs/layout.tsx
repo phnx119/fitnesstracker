@@ -1,6 +1,7 @@
 'use client';
 
 import Header from '@/components/Header';
+import { useI18n } from '@/lib/useI18n';
 import {
     FormControl,
     InputLabel,
@@ -16,6 +17,7 @@ import { CS_MAPS } from './maps';
 import SideSwitch from './SideSwitch';
 
 export default function CsLayout({ children }: PropsWithChildren) {
+    const { t } = useI18n();
     const router = useRouter();
     const pathName = usePathname();
 
@@ -31,12 +33,14 @@ export default function CsLayout({ children }: PropsWithChildren) {
                     sx={{ minWidth: 260, gap: 2, alignItems: 'center' }}
                 >
                     <FormControl size="small" fullWidth>
-                        <InputLabel id="map-select-label">Map</InputLabel>
+                        <InputLabel id="map-select-label">
+                            {t.cs.map}
+                        </InputLabel>
                         <Select
                             labelId="map-select-label"
                             id="map-select"
                             value={currentMap}
-                            label="Map"
+                            label={t.cs.map}
                             onChange={handleMapChange}
                         >
                             {CS_MAPS.map((map) => (

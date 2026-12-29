@@ -2,6 +2,7 @@
 
 import Header from '@/components/Header';
 import { dbInstance, type SchemaTables } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import ClearAllIcon from '@mui/icons-material/ClearAll';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import {
@@ -35,6 +36,7 @@ async function fetchRows(tableName: TableKey): Promise<BaseRow[]> {
 }
 
 export default function DatabaseViewer() {
+    const { t } = useI18n();
     const [activeTable, setActiveTable] = useState<TableKey>(
         TABLE_NAMES[0] ?? ('Machine' as TableKey),
     );
@@ -77,17 +79,13 @@ export default function DatabaseViewer() {
     }
 
     async function handleDeleteRow(id: number) {
-        if (confirm(`Eintrag #${id} aus '${activeTable}' löschen?`)) {
+        if (confirm(t.dbViewer.confirmDeleteRow(id, activeTable))) {
             await dbInstance[activeTable].delete(id);
         }
     }
 
     async function handleClearTable() {
-        if (
-            confirm(
-                `ALLE Einträge aus '${activeTable}' unwiderruflich löschen?`,
-            )
-        ) {
+        if (confirm(t.dbViewer.confirmClearTable(activeTable))) {
             await dbInstance[activeTable].clear();
         }
     }
@@ -143,7 +141,7 @@ export default function DatabaseViewer() {
                     }}
                 >
                     <Typography variant="caption" color="text.secondary">
-                        Einträge:{' '}
+                        {t.dbViewer.entries}{' '}
                         <Box
                             component="span"
                             sx={{ color: 'text.primary', fontWeight: 'bold' }}
@@ -159,7 +157,7 @@ export default function DatabaseViewer() {
                             startIcon={<ClearAllIcon fontSize="small" />}
                             onClick={handleClearTable}
                         >
-                            Tabelle leeren
+                            {t.dbViewer.clearTable}
                         </Button>
                     )}
                 </Box>
@@ -193,7 +191,7 @@ export default function DatabaseViewer() {
                             }}
                         >
                             <Typography variant="body2" color="text.secondary">
-                                Tabelle `{activeTable}` ist leer.
+                                {t.dbViewer.tableEmpty(activeTable)}
                             </Typography>
                         </Paper>
                     ) : (
@@ -228,10 +226,18 @@ export default function DatabaseViewer() {
                                         >
                                             #ID: {row.id}
                                         </Typography>
-                                        <Tooltip title="Eintrag löschen">
+                                        <Tooltip
+                                            title={
+                                                t.dbViewer.deleteEntryTooltip
+                                            }
+                                        >
                                             <IconButton
                                                 size="small"
                                                 color="error"
+                                                aria-label={
+                                                    t.dbViewer
+                                                        .deleteEntryTooltip
+                                                }
                                                 onClick={() =>
                                                     handleDeleteRow(row.id)
                                                 }

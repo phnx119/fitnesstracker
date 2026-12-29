@@ -1,6 +1,7 @@
 'use client';
 
 import TabContentStack from '@/components/TabContentStack';
+import { useI18n } from '@/lib/useI18n';
 import spawn1End from '@/public/csLineups/ancient/ct/instaElbow/spawn1End.webp';
 import spawn1Start from '@/public/csLineups/ancient/ct/instaElbow/spawn1Start.webp';
 import spawn2End from '@/public/csLineups/ancient/ct/instaElbow/spawn2End.webp';
@@ -16,32 +17,63 @@ import CsImage from '../../CsImage';
 import MiniHeader from '../../MiniHeader';
 
 export default function AncientCt() {
+    const { t } = useI18n();
     return (
         <TabContentStack>
-            <MiniHeader title="Insta Elbow (left to right; SHIFT WALK S-E)" />
+            <MiniHeader title={t.cs.ancientCtHeader} />
             <Stack>
                 <Stack direction="row" sx={{ height: 120, gap: 1 }}>
-                    <CsImage src={spawn1Start} text="1 Start" jump lmb w />
+                    <CsImage
+                        src={spawn1Start}
+                        text={`1 ${t.cs.start}`}
+                        jump
+                        lmb
+                        w
+                    />
 
-                    <CsImage src={spawn2Start} text="2 Start" jump lmb w />
+                    <CsImage
+                        src={spawn2Start}
+                        text={`2 ${t.cs.start}`}
+                        jump
+                        lmb
+                        w
+                    />
 
-                    <CsImage src={spawn3Start} text="3 Start" jump lmb w />
+                    <CsImage
+                        src={spawn3Start}
+                        text={`3 ${t.cs.start}`}
+                        jump
+                        lmb
+                        w
+                    />
 
-                    <CsImage src={spawn4Start} text="4 Start" jump lmb w />
+                    <CsImage
+                        src={spawn4Start}
+                        text={`4 ${t.cs.start}`}
+                        jump
+                        lmb
+                        w
+                    />
 
-                    <CsImage src={spawn5Start} text="5 Start" jump lmb w />
+                    <CsImage
+                        src={spawn5Start}
+                        text={`5 ${t.cs.start}`}
+                        jump
+                        lmb
+                        w
+                    />
                 </Stack>
 
                 <Stack direction="row" sx={{ height: 120, gap: 1 }}>
-                    <CsImage src={spawn1End} text="1 End" />
+                    <CsImage src={spawn1End} text={`1 ${t.cs.end}`} />
 
-                    <CsImage src={spawn2End} text="2 End" />
+                    <CsImage src={spawn2End} text={`2 ${t.cs.end}`} />
 
-                    <CsImage src={spawn3End} text="3 End" />
+                    <CsImage src={spawn3End} text={`3 ${t.cs.end}`} />
 
-                    <CsImage src={spawn4End} text="4 End" />
+                    <CsImage src={spawn4End} text={`4 ${t.cs.end}`} />
 
-                    <CsImage src={spawn5End} text="5 End" />
+                    <CsImage src={spawn5End} text={`5 ${t.cs.end}`} />
                 </Stack>
             </Stack>
         </TabContentStack>

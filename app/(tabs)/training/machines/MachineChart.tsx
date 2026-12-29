@@ -3,6 +3,7 @@
 import { useChartOverlay } from '@/app/_helpers/useChartOverlay';
 import { Row } from '@/database/db';
 import { useAppSettings } from '@/lib/settingsCache';
+import { useI18n } from '@/lib/useI18n';
 import { Box, Card, Divider, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { Dispatch, SetStateAction, useEffect, useMemo, useRef } from 'react';
@@ -33,6 +34,7 @@ export default function MachineChart({
 }) {
     const theme = useTheme();
     const { settings } = useAppSettings();
+    const { formatDate } = useI18n();
     const progressMetric = settings.progressMetric ?? 0;
 
     const containerRef = useRef<HTMLDivElement>(null);
@@ -240,14 +242,7 @@ export default function MachineChart({
                                         py: 0.5,
                                     }}
                                 >
-                                    {new Date(session.date).toLocaleDateString(
-                                        'de-DE',
-                                        {
-                                            day: '2-digit',
-                                            month: '2-digit',
-                                            year: '2-digit',
-                                        },
-                                    )}
+                                    {formatDate(session.date)}
                                 </Typography>
                             </Stack>
                         ))}

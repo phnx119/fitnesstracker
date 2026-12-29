@@ -1,13 +1,15 @@
 'use client';
 
+import { useI18n } from '@/lib/useI18n';
 import { Card, ImageList, ImageListItem, Skeleton, Stack } from '@mui/material';
 
 export function PlanListSkeleton({ count = 4 }: { count?: number }) {
+    const { t } = useI18n();
     return (
         <Stack
             aria-busy="true"
             role="status"
-            aria-label="Lade Trainingspläne"
+            aria-label={t.skeletons.loadingPlans}
             sx={{ gap: 1 }}
         >
             {Array.from({ length: count }).map((_, index) => (
@@ -52,13 +54,14 @@ export function PlanListSkeleton({ count = 4 }: { count?: number }) {
 }
 
 export function MachineListSkeleton({ count = 6 }: { count?: number }) {
+    const { t } = useI18n();
     return (
         <ImageList
             cols={2}
             gap={8}
             aria-busy="true"
             role="status"
-            aria-label="Lade Übungen"
+            aria-label={t.skeletons.loadingExercises}
             sx={{ overflow: 'visible', m: 0 }}
         >
             {Array.from({ length: count }).map((_, index) => (
@@ -86,11 +89,12 @@ export function MachineDetailSkeleton({
 }: {
     bigScreenMode?: boolean;
 }) {
+    const { t } = useI18n();
     return (
         <Stack
             aria-busy="true"
             role="status"
-            aria-label="Lade Übungsdaten"
+            aria-label={t.skeletons.loadingExerciseData}
             sx={{ flex: 1, minHeight: 0 }}
         >
             <Stack
@@ -150,12 +154,13 @@ export function MachineDetailSkeleton({
 }
 
 export function LastUsedPlansSkeleton({ count = 2 }: { count?: number }) {
+    const { t } = useI18n();
     if (count <= 0) return null;
     return (
         <Stack
             aria-busy="true"
             role="status"
-            aria-label="Lade zuletzt genutzte Pläne"
+            aria-label={t.skeletons.loadingRecentPlans}
             sx={{ gap: 1 }}
         >
             {Array.from({ length: count }).map((_, index) => (
@@ -186,11 +191,12 @@ export function FormSettingsSkeleton({
 }: {
     showSwitch?: boolean;
 }) {
+    const { t } = useI18n();
     return (
         <Stack
             aria-busy="true"
             role="status"
-            aria-label="Lade Einstellungen"
+            aria-label={t.skeletons.loadingSettings}
             sx={{ gap: 1, flex: 1 }}
         >
             <Card sx={{ maxWidth: 800, p: 1 }} variant="outlined">

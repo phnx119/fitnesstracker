@@ -2,6 +2,7 @@
 
 import { MachineListSkeleton } from '@/components/Skeletons';
 import { dbInstance, Row } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import { Add, DashboardCustomize, Settings } from '@mui/icons-material';
 import { Button, IconButton, Stack, Typography } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -34,6 +35,7 @@ async function getPlanMachines(planId: number): Promise<Row<'Machine'>[]> {
 }
 
 export default function PlanDetailClient() {
+    const { t } = useI18n();
     const router = useRouter();
     const searchParams = useSearchParams();
     const planId = Number(searchParams.get('id'));
@@ -64,13 +66,15 @@ export default function PlanDetailClient() {
                 hasValidId ? (
                     <>
                         <Link href={`/training/plan/addMachine?id=${planId}`}>
-                            <IconButton aria-label="Übungen und Reihenfolge bearbeiten">
+                            <IconButton
+                                aria-label={t.plans.editExercisesAndOrderAria}
+                            >
                                 <DashboardCustomize />
                             </IconButton>
                         </Link>
 
                         <Link href={`/training/plan/settings?id=${planId}`}>
-                            <IconButton aria-label="Planeinstellungen">
+                            <IconButton aria-label={t.plans.planSettingsAria}>
                                 <Settings />
                             </IconButton>
                         </Link>
@@ -82,7 +86,7 @@ export default function PlanDetailClient() {
                 <MachineListSkeleton />
             ) : plan === null ? (
                 <Typography color="text.secondary" sx={{ p: 2 }}>
-                    Plan nicht gefunden.
+                    {t.plans.notFound}
                 </Typography>
             ) : machines.length === 0 ? (
                 <Stack
@@ -95,7 +99,7 @@ export default function PlanDetailClient() {
                     }}
                 >
                     <Typography color="text.secondary">
-                        Noch keine Übungen in diesem Plan.
+                        {t.plans.noExercisesInPlan}
                     </Typography>
                     {hasValidId && (
                         <Button
@@ -105,7 +109,7 @@ export default function PlanDetailClient() {
                             size="small"
                             startIcon={<Add />}
                         >
-                            Übungen hinzufügen
+                            {t.plans.addExercises}
                         </Button>
                     )}
                 </Stack>

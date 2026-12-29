@@ -2,8 +2,10 @@
 
 import {
     EXERCISE_CATEGORIES,
+    getCategoryLabel,
     type ExerciseCategory,
 } from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { Close, Search } from '@mui/icons-material';
 import {
     Box,
@@ -26,16 +28,19 @@ export interface ExerciseSearchBarProps {
 export default function ExerciseSearchBar({
     query,
     onQueryChange,
-    placeholder = 'Übung suchen...',
+    placeholder,
     selectedCategory = null,
     onCategoryChange,
     showCategories = true,
 }: ExerciseSearchBarProps) {
+    const { language, t } = useI18n();
+    const resolvedPlaceholder = placeholder ?? t.exercises.searchPlaceholder;
+
     return (
         <Box
             component="search"
             role="search"
-            aria-label="Übungen durchsuchen"
+            aria-label={t.exercises.searchAria}
             sx={{ flexShrink: 0 }}
         >
             <Stack sx={{ gap: 1 }}>
@@ -45,10 +50,10 @@ export default function ExerciseSearchBar({
                     fullWidth
                     value={query}
                     onChange={(e) => onQueryChange(e.target.value)}
-                    placeholder={placeholder}
+                    placeholder={resolvedPlaceholder}
                     slotProps={{
                         htmlInput: {
-                            'aria-label': placeholder,
+                            'aria-label': resolvedPlaceholder,
                             enterKeyHint: 'search',
                             autoCorrect: 'off',
                             autoCapitalize: 'none',
@@ -65,7 +70,7 @@ export default function ExerciseSearchBar({
                                     <IconButton
                                         type="button"
                                         size="small"
-                                        aria-label="Suche leeren"
+                                        aria-label={t.exercises.clearSearchAria}
                                         onClick={() => onQueryChange('')}
                                         edge="end"
                                     >
@@ -95,7 +100,7 @@ export default function ExerciseSearchBar({
                         }}
                     >
                         <Chip
-                            label="Alle"
+                            label={t.common.all}
                             size="small"
                             color={
                                 selectedCategory === null
@@ -113,7 +118,7 @@ export default function ExerciseSearchBar({
                         {EXERCISE_CATEGORIES.map((category) => (
                             <Chip
                                 key={category}
-                                label={category}
+                                label={getCategoryLabel(category, language)}
                                 size="small"
                                 color={
                                     selectedCategory === category

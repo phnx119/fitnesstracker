@@ -1,4 +1,7 @@
+'use client';
+
 import TabContentStack from '@/components/TabContentStack';
+import { useI18n } from '@/lib/useI18n';
 import aCt from '@/public/csLineups/ancient/t/a/ct.webp';
 import aDonut from '@/public/csLineups/ancient/t/a/donut.webp';
 import aPos from '@/public/csLineups/ancient/t/a/pos.webp';
@@ -13,9 +16,10 @@ import CsImage from '../../CsImage';
 import MiniHeader from '../../MiniHeader';
 
 export default function AncientT() {
+    const { t } = useI18n();
     return (
         <TabContentStack>
-            <MiniHeader title="Insta Red (left to right)" />
+            <MiniHeader title={t.cs.ancientTInstaRed} />
             <Stack sx={{ height: 150 }} direction="row">
                 <CsImage src={spawn1} text="1" w lmb jump />
                 <CsImage src={spawn4} text="4" w lmb jump />
@@ -24,14 +28,14 @@ export default function AncientT() {
 
             <MiniHeader title="B-Site" />
             <Stack sx={{ height: 150 }} direction="row">
-                <CsImage src={bPos} text="Pos: Corner" />
+                <CsImage src={bPos} text={t.cs.posCorner} />
                 <CsImage src={bLong} lmb jump text="Long" />
                 <CsImage src={bShort} lmb jump text="Short" />
             </Stack>
 
             <MiniHeader title="A-Site" />
             <Stack sx={{ height: 150 }} direction="row">
-                <CsImage src={aPos} text="Pos: Stone center" />
+                <CsImage src={aPos} text={t.cs.posStoneCenter} />
                 <CsImage src={aCt} text="CT" jump lmb />
                 <CsImage src={aDonut} text="Donut" jump lmb />
             </Stack>

@@ -55,14 +55,36 @@
     </head>
     <body>
         <div class="card">
-            <h1>Du bist offline</h1>
-            <p>
+            <h1 id="offline-title">Du bist offline</h1>
+            <p id="offline-desc">
                 Diese Seite wurde noch nicht zwischengespeichert. Stelle eine
                 Verbindung her oder versuche es erneut.
             </p>
-            <button type="button" onclick="window.location.reload()">
+            <button
+                id="offline-retry"
+                type="button"
+                onclick="window.location.reload()"
+            >
                 Erneut versuchen
             </button>
         </div>
+        <script>
+            (function () {
+                try {
+                    var raw = localStorage.getItem('ft-settings-cache');
+                    if (!raw) return;
+                    var parsed = JSON.parse(raw);
+                    if (parsed && parsed.language === 'en') {
+                        document.documentElement.lang = 'en';
+                        document.getElementById('offline-title').textContent =
+                            'You are offline';
+                        document.getElementById('offline-desc').textContent =
+                            'This page has not been cached yet. Connect to the internet or try again.';
+                        document.getElementById('offline-retry').textContent =
+                            'Try again';
+                    }
+                } catch (e) {}
+            })();
+        </script>
     </body>
 </html>

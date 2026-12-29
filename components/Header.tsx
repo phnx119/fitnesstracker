@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/useI18n';
 import { Close, Home } from '@mui/icons-material';
 import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
@@ -14,6 +15,7 @@ export default function Header({
     showHome?: boolean;
 }>) {
     const router = useRouter();
+    const { t } = useI18n();
 
     return (
         <Stack
@@ -40,14 +42,14 @@ export default function Header({
 
                 {showHome ? (
                     <IconButton
-                        aria-label="Startseite"
+                        aria-label={t.common.home}
                         onClick={() => router.push('/home')}
                     >
                         <Home />
                     </IconButton>
                 ) : (
                     <IconButton
-                        aria-label="Zurück"
+                        aria-label={t.common.back}
                         onClick={() => router.back()}
                     >
                         <Close />

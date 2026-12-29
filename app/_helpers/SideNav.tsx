@@ -1,6 +1,8 @@
 'use client';
 
+import type { TranslationDictionary } from '@/lib/i18n';
 import { useAppSettings } from '@/lib/settingsCache';
+import { useI18n } from '@/lib/useI18n';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import FlareIcon from '@mui/icons-material/Flare';
 import PersonIcon from '@mui/icons-material/Person';
@@ -8,27 +10,35 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import StorageIcon from '@mui/icons-material/Storage';
 import { BottomNavigationAction, Divider, Stack } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 
-export const CS_NAV_ITEM = {
-    label: 'CS',
+export type NavLabelKey = keyof TranslationDictionary['nav'];
+
+export interface NavItemConfig {
+    labelKey: NavLabelKey;
+    path: string;
+    icon: ReactNode;
+}
+
+export const CS_NAV_ITEM: NavItemConfig = {
+    labelKey: 'cs',
     path: '/cs/mirage/t',
     icon: <FlareIcon />,
 };
 
-export const FIXED_NAV_ITEMS = [
+export const FIXED_NAV_ITEMS: NavItemConfig[] = [
     {
-        label: 'Training',
+        labelKey: 'training',
         path: '/training/plans',
         icon: <FitnessCenterIcon />,
     },
     {
-        label: 'Personal',
+        labelKey: 'personal',
         path: '/personal',
         icon: <PersonIcon />,
     },
     {
-        label: 'Settings',
+        labelKey: 'settings',
         path: '/settings',
         icon: <SettingsIcon />,
     },
@@ -37,16 +47,23 @@ export const FIXED_NAV_ITEMS = [
 export default function SideNav() {
     const router = useRouter();
     const { settings } = useAppSettings();
+    const { t } = useI18n();
     const showDbViewer = settings.showDbViewer;
     const showCsTab = settings.showCsTab;
 
-    const NAV_ITEMS = useMemo(
+    const NAV_ITEMS = useMemo<NavItemConfig[]>(
         () => [
             FIXED_NAV_ITEMS[0],
             ...(showCsTab ? [CS_NAV_ITEM] : []),
             ...FIXED_NAV_ITEMS.slice(1),
             ...(showDbViewer
-                ? [{ label: 'DB', path: '/dbviewer', icon: <StorageIcon /> }]
+                ? [
+                      {
+                          labelKey: 'db' as const,
+                          path: '/dbviewer',
+                          icon: <StorageIcon />,
+                      },
+                  ]
                 : []),
         ],
         [showCsTab, showDbViewer],
@@ -71,7 +88,7 @@ export default function SideNav() {
                 {NAV_ITEMS.map((item) => (
                     <BottomNavigationAction
                         key={item.path}
-                        label={item.label}
+                        label={t.nav[item.labelKey]}
                         icon={item.icon}
                         onTouchStart={() => handlePrefetch(item.path)}
                         onMouseEnter={() => handlePrefetch(item.path)}

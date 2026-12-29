@@ -6,9 +6,11 @@ import { MachineListSkeleton } from '@/components/Skeletons';
 import { dbInstance, Row } from '@/database/db';
 import {
     getExercisePresetById,
+    getMachineDisplayName,
     matchesMachineSearch,
     type ExerciseCategory,
 } from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { ArrowForward, GridView, SwapVert } from '@mui/icons-material';
 import { alpha, Box, Button, Divider, Stack, Typography } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -54,6 +56,7 @@ function runReorderTransition(update: () => void, itemCount: number) {
 }
 
 export default function AddMachineClient() {
+    const { language, t } = useI18n();
     const searchParams = useSearchParams();
     const planId = Number(searchParams.get('id'));
     const hasValidId = Number.isFinite(planId) && planId > 0;
@@ -278,15 +281,16 @@ export default function AddMachineClient() {
                 }),
             );
 
+            const displayName = getMachineDisplayName(machine, language);
             if (addedPosition !== null) {
                 setStatusMessage(
-                    `${machine.name} an Position ${addedPosition} hinzugefügt.`,
+                    t.planEditor.addedAtPosition(displayName, addedPosition),
                 );
             } else {
-                setStatusMessage(`${machine.name} aus dem Plan entfernt.`);
+                setStatusMessage(t.planEditor.removedFromPlan(displayName));
             }
         },
-        [enqueueWrite, plan],
+        [enqueueWrite, language, plan, t.planEditor],
     );
 
     const handleRemoveMachine = useCallback(
@@ -328,20 +332,25 @@ export default function AddMachineClient() {
                 }),
             );
 
-            setStatusMessage(`${machine.name} aus dem Plan entfernt.`);
+            const displayName = getMachineDisplayName(machine, language);
+            setStatusMessage(t.planEditor.removedFromPlan(displayName));
         },
-        [enqueueWrite, plan],
+        [enqueueWrite, language, plan, t.planEditor],
     );
 
     const handleDragReorder = useCallback(
         (nextIds: number[], movedMachineName: string, newIndex: number) => {
             setOptimisticOrderIds(nextIds);
             setStatusMessage(
-                `${movedMachineName} an Position ${newIndex + 1} von ${nextIds.length} verschoben.`,
+                t.planEditor.movedToPosition(
+                    movedMachineName,
+                    newIndex + 1,
+                    nextIds.length,
+                ),
             );
             void persistOrder(nextIds);
         },
-        [persistOrder],
+        [persistOrder, t.planEditor],
     );
 
     const handleMoveItem = useCallback(
@@ -366,14 +375,28 @@ export default function AddMachineClient() {
             }, nextIds.length);
 
             if (movedMachine) {
+                const displayName = getMachineDisplayName(
+                    movedMachine,
+                    language,
+                );
                 setStatusMessage(
-                    `${movedMachine.name} an Position ${targetIndex + 1} von ${nextIds.length} verschoben.`,
+                    t.planEditor.movedToPosition(
+                        displayName,
+                        targetIndex + 1,
+                        nextIds.length,
+                    ),
                 );
             }
 
             void persistOrder(nextIds);
         },
-        [effectiveOrderedIds, machineById, persistOrder],
+        [
+            effectiveOrderedIds,
+            language,
+            machineById,
+            persistOrder,
+            t.planEditor,
+        ],
     );
 
     const handleResetFilter = useCallback(() => {
@@ -392,7 +415,13 @@ export default function AddMachineClient() {
 
     return (
         <>
-            <Header title={plan ? `Übungen · ${plan.name}` : 'Übungen'} />
+            <Header
+                title={
+                    plan
+                        ? t.planEditor.headerWithPlan(plan.name)
+                        : t.planEditor.headerFallback
+                }
+            />
 
             {/* Visually hidden live status region announced once per action */}
             <Box
@@ -411,7 +440,7 @@ export default function AddMachineClient() {
                 </Stack>
             ) : plan === null ? (
                 <Typography color="text.secondary" sx={{ p: 2 }}>
-                    Plan nicht gefunden.
+                    {t.plans.notFound}
                 </Typography>
             ) : (
                 <Stack sx={{ flex: 1, minHeight: 0 }}>
@@ -430,7 +459,7 @@ export default function AddMachineClient() {
                     >
                         <Box
                             role="tablist"
-                            aria-label="Ansicht wechseln"
+                            aria-label={t.planEditor.switchViewAria}
                             sx={(theme) => ({
                                 display: 'grid',
                                 gridTemplateColumns: '1fr 1fr',
@@ -493,7 +522,7 @@ export default function AddMachineClient() {
                                     sx={{ fontSize: 18 }}
                                     aria-hidden="true"
                                 />
-                                <span>Auswählen</span>
+                                <span>{t.planEditor.tabSelect}</span>
                             </Box>
 
                             <Box
@@ -540,7 +569,7 @@ export default function AddMachineClient() {
                                     sx={{ fontSize: 18 }}
                                     aria-hidden="true"
                                 />
-                                <span>Reihenfolge</span>
+                                <span>{t.planEditor.tabOrder}</span>
                                 <Box
                                     component="span"
                                     sx={(theme) => ({
@@ -628,15 +657,20 @@ export default function AddMachineClient() {
                                             },
                                         }}
                                     >
-                                        Übungen auswählen
+                                        {t.planEditor.selectExercisesHeading}
                                     </Typography>
                                     <Typography
                                         variant="caption"
                                         color="text.secondary"
                                     >
                                         {hasActiveFilter
-                                            ? `${filteredMachines.length} von ${machines?.length ?? 0} Übungen`
-                                            : `${filteredMachines.length} Übungen · Tippen zum Hinzufügen`}
+                                            ? t.planEditor.filteredCount(
+                                                  filteredMachines.length,
+                                                  machines?.length ?? 0,
+                                              )
+                                            : t.planEditor.totalTapToAdd(
+                                                  filteredMachines.length,
+                                              )}
                                     </Typography>
                                     {hasActiveFilter && (
                                         <Button
@@ -650,7 +684,7 @@ export default function AddMachineClient() {
                                                 fontSize: '0.75rem',
                                             }}
                                         >
-                                            Zurücksetzen
+                                            {t.common.reset}
                                         </Button>
                                     )}
                                 </Stack>
@@ -706,9 +740,9 @@ export default function AddMachineClient() {
                                             variant="body2"
                                             sx={{ fontWeight: 700 }}
                                         >
-                                            {selectedCount === 1
-                                                ? '1 Übung im Plan'
-                                                : `${selectedCount} Übungen im Plan`}
+                                            {t.planEditor.exercisesInPlan(
+                                                selectedCount,
+                                            )}
                                         </Typography>
                                         <Typography
                                             variant="caption"
@@ -716,8 +750,9 @@ export default function AddMachineClient() {
                                             noWrap
                                         >
                                             {selectedCount > 1
-                                                ? 'Reihenfolge per Drag & Drop anpassbar'
-                                                : 'Weitere auswählen oder prüfen'}
+                                                ? t.planEditor.reorderHintShort
+                                                : t.planEditor
+                                                      .selectMoreHintShort}
                                         </Typography>
                                     </Stack>
                                     <Button
@@ -727,7 +762,7 @@ export default function AddMachineClient() {
                                         onClick={() => setMobileTab('order')}
                                         sx={{ flexShrink: 0 }}
                                     >
-                                        Reihenfolge
+                                        {t.planEditor.tabOrder}
                                     </Button>
                                 </Stack>
                             )}
@@ -786,7 +821,7 @@ export default function AddMachineClient() {
                                         component="h2"
                                         sx={{ fontWeight: 700 }}
                                     >
-                                        Reihenfolge im Plan
+                                        {t.planEditor.planOrderHeading}
                                     </Typography>
                                 </Stack>
                                 <Box
@@ -804,8 +839,9 @@ export default function AddMachineClient() {
                                         fontVariantNumeric: 'tabular-nums',
                                     })}
                                 >
-                                    {selectedCount}{' '}
-                                    {selectedCount === 1 ? 'Übung' : 'Übungen'}
+                                    {t.planEditor.exerciseCountBadge(
+                                        selectedCount,
+                                    )}
                                 </Box>
                             </Stack>
 

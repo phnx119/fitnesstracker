@@ -2,6 +2,7 @@
 
 import { PlanListSkeleton } from '@/components/Skeletons';
 import { dbInstance } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import { Apps } from '@mui/icons-material';
 import { Button, IconButton, Stack, Typography } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -11,15 +12,16 @@ import TrainingContainer from '../TrainingContainer';
 import PlanCard from './PlanCard';
 
 export default function PlanListPage() {
+    const { t } = useI18n();
     const plans = useLiveQuery(() => dbInstance.WorkoutPlan.toArray(), []);
     const router = useRouter();
 
     return (
         <TrainingContainer
-            title="Hier wird gemaust"
+            title={t.plans.title}
             headerButtons={
                 <Link href="/training/machines">
-                    <IconButton>
+                    <IconButton aria-label={t.plans.allExercisesAria}>
                         <Apps />
                     </IconButton>
                 </Link>
@@ -31,7 +33,7 @@ export default function PlanListPage() {
                     <PlanListSkeleton />
                 ) : plans.length === 0 ? (
                     <Typography color="text.secondary" sx={{ p: 2 }}>
-                        Noch keine Pläne erstellt.
+                        {t.plans.empty}
                     </Typography>
                 ) : (
                     plans.map((item, index) => (
@@ -47,7 +49,7 @@ export default function PlanListPage() {
                 sx={{ flexShrink: 0, mt: 1 }}
                 onClick={() => router.push('/training/plans/createPlan')}
             >
-                Create Plan
+                {t.plans.createPlan}
             </Button>
         </TrainingContainer>
     );

@@ -2,10 +2,13 @@
 
 import {
     EXERCISE_PRESETS,
+    getCategoryLabel,
+    getPresetName,
     matchesPresetSearch,
     type ExerciseCategory,
     type ExercisePreset,
 } from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { CheckCircle, Close } from '@mui/icons-material';
 import {
     Box,
@@ -37,6 +40,7 @@ export default function ExercisePresetPicker({
     selectedPresetId,
     showPreserveNotice = false,
 }: ExercisePresetPickerProps) {
+    const { language, t } = useI18n();
     const [query, setQuery] = useState('');
     const [selectedCategory, setSelectedCategory] =
         useState<ExerciseCategory | null>(null);
@@ -72,12 +76,12 @@ export default function ExercisePresetPicker({
             >
                 <Stack direction="row" sx={{ alignItems: 'center', gap: 1 }}>
                     <Typography variant="h6" component="span">
-                        Preset auswählen
+                        {t.exercises.selectPreset}
                     </Typography>
                     <Box sx={{ flex: 1 }} />
                     <IconButton
                         type="button"
-                        aria-label="Dialog schließen"
+                        aria-label={t.common.closeDialog}
                         onClick={onClose}
                     >
                         <Close />
@@ -89,8 +93,7 @@ export default function ExercisePresetPicker({
                         color="text.secondary"
                         sx={{ display: 'block', mt: 0.5 }}
                     >
-                        Ändert nur Name und Bild – alle bisherigen
-                        Trainingsdaten bleiben erhalten.
+                        {t.exercises.presetPreserveNotice}
                     </Typography>
                 )}
             </DialogTitle>
@@ -99,7 +102,7 @@ export default function ExercisePresetPicker({
                 <ExerciseSearchBar
                     query={query}
                     onQueryChange={setQuery}
-                    placeholder="Preset suchen..."
+                    placeholder={t.exercises.searchPresetPlaceholder}
                     selectedCategory={selectedCategory}
                     onCategoryChange={setSelectedCategory}
                 />
@@ -111,7 +114,7 @@ export default function ExercisePresetPicker({
                         color="text.secondary"
                         sx={{ py: 4, textAlign: 'center' }}
                     >
-                        Keine Presets für „{query.trim()}“ gefunden.
+                        {t.exercises.noPresetsFound(query.trim())}
                     </Typography>
                 ) : (
                     <ImageList
@@ -121,6 +124,11 @@ export default function ExercisePresetPicker({
                     >
                         {filteredPresets.map((preset) => {
                             const isSelected = preset.id === selectedPresetId;
+                            const presetName = getPresetName(preset, language);
+                            const categoryLabel = getCategoryLabel(
+                                preset.category,
+                                language,
+                            );
                             return (
                                 <Stack key={preset.id} sx={{ aspectRatio: 1 }}>
                                     <ImageListItem
@@ -154,7 +162,7 @@ export default function ExercisePresetPicker({
                                         <Box
                                             component="img"
                                             src={preset.image}
-                                            alt={preset.name}
+                                            alt={presetName}
                                             loading="lazy"
                                             decoding="async"
                                             sx={{
@@ -185,8 +193,8 @@ export default function ExercisePresetPicker({
                                         )}
 
                                         <ImageListItemBar
-                                            title={preset.name}
-                                            subtitle={preset.category}
+                                            title={presetName}
+                                            subtitle={categoryLabel}
                                         />
                                     </ImageListItem>
                                 </Stack>

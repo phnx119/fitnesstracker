@@ -1,3 +1,6 @@
+'use client';
+
+import { useI18n } from '@/lib/useI18n';
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
@@ -32,13 +35,17 @@ export default function NumberField({
         id = idProp;
     }
 
+    const { language, t } = useI18n();
+    const isGerman = language === 'de';
+    const decimalSeparator = isGerman ? ',' : '.';
+    const altSeparator = isGerman ? '.' : ',';
+
     return (
         <BaseNumberField.Root
             value={value}
             onValueChange={onValueChange}
             style={{ width: fullWidth ? '100%' : undefined }}
-            // Use de-DE locale so Base UI natively parses ',' as decimal
-            locale="de-DE"
+            locale={isGerman ? 'de-DE' : 'en-US'}
             {...other}
             render={(props, state) => (
                 <FormControl
@@ -102,7 +109,7 @@ export default function NumberField({
                                 render={
                                     <Button
                                         variant="outlined"
-                                        aria-label="Decrease"
+                                        aria-label={t.common.decrease}
                                         size={size}
                                         sx={{
                                             borderTopRightRadius: 0,
@@ -126,18 +133,19 @@ export default function NumberField({
                                 <OutlinedInput
                                     inputRef={inputProps.ref}
                                     type="search"
-                                    // Display value always uses commas
-                                    value={state.inputValue.replace('.', ',')}
+                                    value={state.inputValue.replace(
+                                        altSeparator,
+                                        decimalSeparator,
+                                    )}
                                     onBlur={inputProps.onBlur}
                                     onFocus={inputProps.onFocus}
                                     onKeyUp={inputProps.onKeyUp}
                                     onKeyDown={inputProps.onKeyDown}
-                                    // Replace dots with commas before Base UI reads the DOM event
                                     onChange={(e) => {
                                         const originalValue = e.target.value;
                                         e.target.value = originalValue.replace(
-                                            '.',
-                                            ',',
+                                            altSeparator,
+                                            decimalSeparator,
                                         );
                                         inputProps.onChange?.(e);
                                     }}
@@ -193,7 +201,7 @@ export default function NumberField({
                                 render={
                                     <Button
                                         variant="outlined"
-                                        aria-label="Increase"
+                                        aria-label={t.common.increase}
                                         size={size}
                                         sx={{
                                             borderTopLeftRadius: 0,

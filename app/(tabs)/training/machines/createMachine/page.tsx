@@ -3,13 +3,19 @@
 import ExercisePresetPicker from '@/components/ExercisePresetPicker';
 import Header from '@/components/Header';
 import { dbInstance } from '@/database/db';
-import type { ExercisePreset } from '@/lib/exercisePresets';
+import {
+    getCategoryLabel,
+    getPresetName,
+    type ExercisePreset,
+} from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import { FitnessCenter } from '@mui/icons-material';
 import { Box, Button, Card, Stack, TextField, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 export default function CreateMachine() {
+    const { language, t } = useI18n();
     const [machineName, setMachineName] = useState('');
     const [selectedPreset, setSelectedPreset] = useState<ExercisePreset | null>(
         null,
@@ -19,8 +25,15 @@ export default function CreateMachine() {
 
     function handleSelectPreset(preset: ExercisePreset) {
         setSelectedPreset(preset);
-        setMachineName(preset.name);
+        setMachineName(getPresetName(preset, language));
     }
+
+    const selectedPresetName = selectedPreset
+        ? getPresetName(selectedPreset, language)
+        : null;
+    const selectedPresetCategory = selectedPreset
+        ? getCategoryLabel(selectedPreset.category, language)
+        : null;
 
     async function createMachine() {
         const trimmedName = machineName.trim();
@@ -38,43 +51,47 @@ export default function CreateMachine() {
 
     return (
         <>
-            <Header title="Create Machine">
+            <Header title={t.exercises.createExercise}>
                 <Button onClick={createMachine} disabled={!machineName.trim()}>
-                    Save
+                    {t.common.save}
                 </Button>
             </Header>
 
             <Stack sx={{ gap: 1.5, flex: 1, overflow: 'auto', p: 2 }}>
-                {selectedPreset && (
-                    <Card
-                        variant="outlined"
-                        sx={{ maxWidth: 280, overflow: 'hidden', p: 1 }}
-                    >
-                        <Box
-                            component="img"
-                            src={selectedPreset.image}
-                            alt={selectedPreset.name}
-                            sx={{
-                                width: '100%',
-                                aspectRatio: '1 / 1',
-                                objectFit: 'cover',
-                                borderRadius: 1,
-                                display: 'block',
-                            }}
-                        />
-                        <Typography
-                            variant="caption"
-                            color="text.secondary"
-                            sx={{ display: 'block', mt: 0.75 }}
+                {selectedPreset &&
+                    selectedPresetName &&
+                    selectedPresetCategory && (
+                        <Card
+                            variant="outlined"
+                            sx={{ maxWidth: 280, overflow: 'hidden', p: 1 }}
                         >
-                            Preset: {selectedPreset.name} (
-                            {selectedPreset.category})
-                        </Typography>
-                    </Card>
-                )}
+                            <Box
+                                component="img"
+                                src={selectedPreset.image}
+                                alt={selectedPresetName}
+                                sx={{
+                                    width: '100%',
+                                    aspectRatio: '1 / 1',
+                                    objectFit: 'cover',
+                                    borderRadius: 1,
+                                    display: 'block',
+                                }}
+                            />
+                            <Typography
+                                variant="caption"
+                                color="text.secondary"
+                                sx={{ display: 'block', mt: 0.75 }}
+                            >
+                                {t.exercises.presetLabel(
+                                    selectedPresetName,
+                                    selectedPresetCategory,
+                                )}
+                            </Typography>
+                        </Card>
+                    )}
 
                 <TextField
-                    label="Name"
+                    label={t.common.name}
                     value={machineName}
                     onChange={(e) => setMachineName(e.target.value)}
                 />
@@ -85,9 +102,9 @@ export default function CreateMachine() {
                     startIcon={<FitnessCenter />}
                     onClick={() => setPresetPickerOpen(true)}
                 >
-                    {selectedPreset
-                        ? `Preset wechseln (${selectedPreset.name})`
-                        : 'Aus Preset wählen'}
+                    {selectedPresetName
+                        ? t.exercises.changePreset(selectedPresetName)
+                        : t.exercises.chooseFromPreset}
                 </Button>
 
                 <ExercisePresetPicker

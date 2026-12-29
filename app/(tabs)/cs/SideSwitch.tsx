@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/lib/useI18n';
 import { Switch, styled } from '@mui/material';
 import { ChangeEvent } from 'react';
 
@@ -53,6 +54,7 @@ interface SideSwitchProps {
 }
 
 export default function SideSwitch({ side, onChange }: SideSwitchProps) {
+    const { t } = useI18n();
     const isCt = side === 'ct';
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -64,7 +66,7 @@ export default function SideSwitch({ side, onChange }: SideSwitchProps) {
             checked={isCt}
             onChange={handleChange}
             slotProps={{
-                input: { 'aria-label': 'Team Side Switcher' },
+                input: { 'aria-label': t.cs.sideSwitchAria },
             }}
         />
     );

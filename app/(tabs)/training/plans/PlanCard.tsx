@@ -2,6 +2,7 @@
 
 import { BlobImage } from '@/components/BlobImage';
 import { Row } from '@/database/db';
+import { useI18n } from '@/lib/useI18n';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import Link from 'next/link';
 import React from 'react';
@@ -13,6 +14,8 @@ const PlanCard = React.memo(function PlanCard({
     plan: Row<'WorkoutPlan'>;
     priority?: boolean;
 }) {
+    const { formatDate } = useI18n();
+
     return (
         <Link href={`/training/plan?id=${plan.id}`}>
             <Card>
@@ -39,16 +42,7 @@ const PlanCard = React.memo(function PlanCard({
                     <Box sx={{ flex: 1 }} />
 
                     {plan.lastUsed ? (
-                        <Typography>
-                            {new Date(plan.lastUsed).toLocaleDateString(
-                                'de-DE',
-                                {
-                                    day: '2-digit',
-                                    month: '2-digit',
-                                    year: '2-digit',
-                                },
-                            )}
-                        </Typography>
+                        <Typography>{formatDate(plan.lastUsed)}</Typography>
                     ) : null}
                 </Stack>
             </Card>

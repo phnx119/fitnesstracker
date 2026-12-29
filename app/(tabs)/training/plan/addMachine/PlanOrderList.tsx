@@ -2,7 +2,12 @@
 
 import { BlobImage } from '@/components/BlobImage';
 import { Row } from '@/database/db';
-import { getExercisePresetById } from '@/lib/exercisePresets';
+import {
+    getCategoryLabel,
+    getExercisePresetById,
+    getMachineDisplayName,
+} from '@/lib/exercisePresets';
+import { useI18n } from '@/lib/useI18n';
 import {
     Add,
     Close,
@@ -60,6 +65,7 @@ export default function PlanOrderList({
     onOpenCatalog,
     scrollContainerRef,
 }: PlanOrderListProps) {
+    const { language, t } = useI18n();
     const [draggingId, setDraggingId] = useState<number | null>(null);
     const [dragOrderIds, setDragOrderIds] = useState<number[] | null>(null);
     const [dragOffsetY, setDragOffsetY] = useState(0);
@@ -254,7 +260,7 @@ export default function PlanOrderList({
                 currentOffsetY: 0,
                 initialIds: currentIds,
                 activeOrderIds: currentIds,
-                draggedName: machine.name,
+                draggedName: getMachineDisplayName(machine, language),
             };
 
             setDraggingId(machine.id);
@@ -262,7 +268,7 @@ export default function PlanOrderList({
             setDragOffsetY(0);
             startAutoScrollLoop();
         },
-        [machines, startAutoScrollLoop],
+        [language, machines, startAutoScrollLoop],
     );
 
     const handleDragMove = useCallback(
@@ -358,15 +364,14 @@ export default function PlanOrderList({
                     <FitnessCenter />
                 </Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                    Noch keine Übungen im Plan
+                    {t.planEditor.emptyOrderTitle}
                 </Typography>
                 <Typography
                     variant="body2"
                     color="text.secondary"
                     sx={{ maxWidth: 280 }}
                 >
-                    Wähle Übungen aus dem Katalog aus, um deinen Trainingsplan
-                    zusammenzustellen und zu sortieren.
+                    {t.planEditor.emptyOrderDescription}
                 </Typography>
                 {onOpenCatalog && (
                     <Button
@@ -379,7 +384,7 @@ export default function PlanOrderList({
                             display: { xs: 'inline-flex', md: 'none' },
                         }}
                     >
-                        Übungen auswählen
+                        {t.planEditor.selectExercisesHeading}
                     </Button>
                 )}
             </Stack>
@@ -394,14 +399,14 @@ export default function PlanOrderList({
                 sx={{ px: 0.5 }}
             >
                 {displayMachines.length > 1
-                    ? 'Am Griff ziehen oder Pfeile nutzen, um die Reihenfolge festzulegen.'
-                    : 'Füge weitere Übungen hinzu, um eine Reihenfolge festzulegen.'}
+                    ? t.planEditor.orderDragHint
+                    : t.planEditor.orderSingleHint}
             </Typography>
 
             <Box
                 component="ol"
                 role="list"
-                aria-label="Ausgewählte Übungen in Trainingsreihenfolge"
+                aria-label={t.planEditor.selectedExercisesAria}
                 sx={{
                     listStyle: 'none',
                     m: 0,
@@ -415,6 +420,13 @@ export default function PlanOrderList({
                     const isDragging = draggingId === machine.id;
                     const isAnyDragging = draggingId !== null;
                     const preset = getExercisePresetById(machine.presetId);
+                    const displayName = getMachineDisplayName(
+                        machine,
+                        language,
+                    );
+                    const categoryLabel = preset?.category
+                        ? getCategoryLabel(preset.category, language)
+                        : null;
                     const isFirst = index === 0;
                     const isLast = index === displayMachines.length - 1;
                     const canDrag = displayMachines.length > 1;
@@ -570,16 +582,16 @@ export default function PlanOrderList({
                                         WebkitBoxOrient: 'vertical',
                                     }}
                                 >
-                                    {machine.name}
+                                    {displayName}
                                 </Typography>
-                                {preset?.category && (
+                                {categoryLabel && (
                                     <Typography
                                         variant="caption"
                                         color="text.secondary"
                                         noWrap
                                         sx={{ lineHeight: 1.2, mt: 0.25 }}
                                     >
-                                        {preset.category}
+                                        {categoryLabel}
                                     </Typography>
                                 )}
                             </Stack>
@@ -609,7 +621,9 @@ export default function PlanOrderList({
                                         }
                                     }}
                                     disabled={isFirst}
-                                    aria-label={`${machine.name} nach oben verschieben`}
+                                    aria-label={t.planEditor.moveUpAria(
+                                        displayName,
+                                    )}
                                     onClick={() =>
                                         handleMoveButtonClick(
                                             machine.id,
@@ -641,7 +655,9 @@ export default function PlanOrderList({
                                         }
                                     }}
                                     disabled={isLast}
-                                    aria-label={`${machine.name} nach unten verschieben`}
+                                    aria-label={t.planEditor.moveDownAria(
+                                        displayName,
+                                    )}
                                     onClick={() =>
                                         handleMoveButtonClick(
                                             machine.id,
@@ -660,7 +676,9 @@ export default function PlanOrderList({
                                 <IconButton
                                     type="button"
                                     size="small"
-                                    aria-label={`${machine.name} aus Plan entfernen`}
+                                    aria-label={t.planEditor.removeFromPlanAria(
+                                        displayName,
+                                    )}
                                     onClick={() => onRemove(machine)}
                                     sx={{
                                         minWidth: 32,
@@ -692,7 +710,7 @@ export default function PlanOrderList({
                         display: { xs: 'inline-flex', md: 'none' },
                     }}
                 >
-                    Weitere Übungen hinzufügen
+                    {t.planEditor.addMoreExercises}
                 </Button>
             )}
         </Stack>

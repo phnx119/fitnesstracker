@@ -7,7 +7,7 @@ export default function PlanSettingsPage() {
     return (
         <Suspense
             fallback={
-                <TrainingContainer title="Edit Plan">
+                <TrainingContainer title="">
                     <FormSettingsSkeleton showSwitch />
                 </TrainingContainer>
             }

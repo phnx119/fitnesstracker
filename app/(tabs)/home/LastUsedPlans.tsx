@@ -6,6 +6,7 @@ import {
     getCachedFavPlanCount,
     setCachedFavPlanCount,
 } from '@/lib/settingsCache';
+import { useI18n } from '@/lib/useI18n';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
 import Link from 'next/link';
@@ -13,6 +14,7 @@ import { useEffect, useState } from 'react';
 import HomeWidgetCard from './HomeWidgetCard';
 
 export default function LastUsedPlans() {
+    const { t, formatDate } = useI18n();
     const [skeletonCount] = useState(() => getCachedFavPlanCount());
 
     const lastPlans = useLiveQuery(async () => {
@@ -35,7 +37,7 @@ export default function LastUsedPlans() {
     }, [lastPlans]);
 
     return (
-        <HomeWidgetCard title="Last used Plans">
+        <HomeWidgetCard title={t.home.lastUsedPlans}>
             {lastPlans === undefined ? (
                 <LastUsedPlansSkeleton count={skeletonCount} />
             ) : lastPlans.length === 0 ? (
@@ -44,7 +46,7 @@ export default function LastUsedPlans() {
                     color="text.secondary"
                     sx={{ px: 2, pb: 1 }}
                 >
-                    Keine favorisierten Pläne.
+                    {t.home.noFavoritePlans}
                 </Typography>
             ) : (
                 lastPlans.map((plan) => (
@@ -56,13 +58,7 @@ export default function LastUsedPlans() {
                                     <Box sx={{ flex: 1 }} />
                                     {plan.lastUsed ? (
                                         <Typography>
-                                            {new Date(
-                                                plan.lastUsed,
-                                            ).toLocaleDateString('de-DE', {
-                                                day: '2-digit',
-                                                month: '2-digit',
-                                                year: '2-digit',
-                                            })}
+                                            {formatDate(plan.lastUsed)}
                                         </Typography>
                                     ) : null}
                                 </Stack>
