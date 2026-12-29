@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-seitheben-maschine" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1e170e"/>
+      <stop offset="100%" stop-color="#110d09"/>
+    </radialGradient>
+    <radialGradient id="glow-seitheben-maschine" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-seitheben-maschine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="metal-seitheben-maschine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-seitheben-maschine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-seitheben-maschine" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-seitheben-maschine)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-seitheben-maschine)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="125" height="30" rx="15" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="62.5" y="20" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">SCHULTERN</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Machine Center Frame & Seat (Front View) -->
+      <rect x="242" y="146" width="28" height="234" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <rect x="214" y="294" width="84" height="18" rx="7" fill="#475569"/>
+      <!-- Twin Pivot Arms & Elbow Pads -->
+      <circle cx="192" cy="186" r="11" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="320" cy="186" r="11" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="192" y1="186" x2="126" y2="196" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+      <line x1="320" y1="186" x2="386" y2="196" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+      <rect x="118" y="180" width="24" height="32" rx="8" fill="#f59e0b"/>
+      <rect x="370" y="180" width="24" height="32" rx="8" fill="#f59e0b"/>
+      <!-- Seated Athlete Front View -->
+      <circle cx="256" cy="154" r="18" fill="#cbd5e1"/>
+      <path d="M226 184 L286 184 L276 290 L236 290 Z" fill="#e2e8f0"/>
+      <path d="M240 294 L232 372 M272 294 L280 372" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round"/>
+      <!-- Lateral Delt Glow -->
+      <ellipse cx="220" cy="190" rx="18" ry="14" transform="rotate(-10 220 190)" fill="#f59e0b" fill-opacity="0.68" filter="url(#softGlow-seitheben-maschine)"/>
+      <ellipse cx="292" cy="190" rx="18" ry="14" transform="rotate(10 292 190)" fill="#f59e0b" fill-opacity="0.68" filter="url(#softGlow-seitheben-maschine)"/>
+      <!-- Bent Arms pushing against pads -->
+      <path d="M224 190 L144 196 L158 228" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M288 190 L368 196 L354 228" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Curved Upward Arrows -->
+      <g stroke="#fcd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M132 268 Q106 244 106 218"/>
+        <polyline points="111.0,226.7 106,218 101.0,226.7"/>
+      </g>
+      <g stroke="#fcd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M380 268 Q406 244 406 218"/>
+        <polyline points="411.0,226.7 406,218 401.0,226.7"/>
+      </g>
+</svg>

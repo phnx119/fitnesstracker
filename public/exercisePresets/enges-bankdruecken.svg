@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-enges-bankdruecken" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#21101b"/>
+      <stop offset="100%" stop-color="#120a10"/>
+    </radialGradient>
+    <radialGradient id="glow-enges-bankdruecken" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-enges-bankdruecken" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="metal-enges-bankdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-enges-bankdruecken" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-enges-bankdruecken" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-enges-bankdruecken)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-enges-bankdruecken)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="103" height="30" rx="15" fill="#ec4899" fill-opacity="0.16" stroke="#ec4899" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="51.5" y="20" text-anchor="middle" fill="#f9a8d4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">TRIZEPS</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Rack Uprights -->
+      <rect x="132" y="138" width="14" height="242" rx="3" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <!-- Flat Bench -->
+      <rect x="118" y="294" width="228" height="20" rx="8" fill="#475569" stroke="#64748b" stroke-width="2"/>
+      <rect x="156" y="314" width="14" height="66" fill="#334155"/>
+      <rect x="304" y="314" width="14" height="66" fill="#334155"/>
+      <!-- Athlete lying on bench -->
+      <circle cx="152" cy="276" r="18" fill="#cbd5e1"/>
+      <path d="M172 282 L286 282" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round"/>
+      <path d="M286 284 L340 294 L354 370" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Triceps Glow -->
+      <ellipse cx="216" cy="236" rx="15" ry="22" transform="rotate(8 216 236)" fill="#ec4899" fill-opacity="0.65" filter="url(#softGlow-enges-bankdruecken)"/>
+      <!-- Close-grip arms pressing barbell straight up -->
+      <path d="M204 276 L218 232 L212 162" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="176" y1="158" x2="248" y2="158" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+      <!-- Narrow grip markers -->
+      <line x1="202" y1="148" x2="202" y2="168" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+      <line x1="222" y1="148" x2="222" y2="168" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+      <g>
+      <circle cx="212" cy="158" r="28" fill="#1e293b" stroke="#94a3b8" stroke-width="3.5"/>
+      <circle cx="212" cy="158" r="15" fill="none" stroke="#ec4899" stroke-opacity="0.7" stroke-width="2.5"/>
+      <circle cx="212" cy="158" r="5" fill="#cbd5e1"/>
+    </g>
+      <g stroke="#f9a8d4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+        <line x1="278" y1="214" x2="278" y2="148"/>
+        <polyline points="283.5,157.5 278,148 272.5,157.5"/>
+      </g>
+</svg>

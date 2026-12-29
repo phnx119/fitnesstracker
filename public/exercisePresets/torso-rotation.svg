@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-torso-rotation" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0c1c1c"/>
+      <stop offset="100%" stop-color="#081112"/>
+    </radialGradient>
+    <radialGradient id="glow-torso-rotation" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-torso-rotation" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="metal-torso-rotation" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-torso-rotation" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-torso-rotation" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-torso-rotation)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-torso-rotation)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#5eead4" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BAUCH</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Rotary Torso Machine Base & Seat -->
+      <rect x="210" y="294" width="92" height="18" rx="7" fill="#475569"/>
+      <rect x="248" y="312" width="16" height="68" rx="3" fill="#334155"/>
+      <rect x="196" y="366" width="120" height="14" rx="4" fill="#334155"/>
+      <!-- Fixed Shoulder / Arm Pad Frame -->
+      <path d="M168 186 L168 242 M344 186 L344 242" stroke="#14b8a6" stroke-width="11" stroke-linecap="round"/>
+      <line x1="168" y1="186" x2="344" y2="186" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+      <!-- Seated Athlete Rotating Torso -->
+      <circle cx="256" cy="144" r="19" fill="#cbd5e1"/>
+      <path d="M228 176 L284 176 L274 288 L238 288 Z" fill="#e2e8f0"/>
+      <!-- Legs angled to right on rotary knee pad -->
+      <path d="M244 290 L286 308 L292 372" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M268 290 L312 308 L318 372" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Arms gripping handles -->
+      <path d="M228 186 L192 214 L168 214" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M284 186 L320 214 L344 214" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Obliques Glow -->
+      <ellipse cx="234" cy="252" rx="14" ry="24" transform="rotate(-10 234 252)" fill="#14b8a6" fill-opacity="0.68" filter="url(#softGlow-torso-rotation)"/>
+      <ellipse cx="278" cy="252" rx="14" ry="24" transform="rotate(10 278 252)" fill="#14b8a6" fill-opacity="0.68" filter="url(#softGlow-torso-rotation)"/>
+      <!-- Rotational Bidirectional Curved Arrow -->
+      <g stroke="#5eead4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M188 264 Q256 292 324 264"/>
+        <polyline points="197.8,262.0 188,264 193.6,272.2"/>
+        <polyline points="318.4,272.2 324,264 314.2,262.0"/>
+      </g>
+</svg>

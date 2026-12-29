@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-liegestuetze" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1d1216"/>
+      <stop offset="100%" stop-color="#0f0b0e"/>
+    </radialGradient>
+    <radialGradient id="glow-liegestuetze" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#ff5a5f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff5a5f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-liegestuetze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a7a"/>
+      <stop offset="100%" stop-color="#ff5a5f"/>
+    </linearGradient>
+    <linearGradient id="metal-liegestuetze" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-liegestuetze" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-liegestuetze" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-liegestuetze)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-liegestuetze)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#ff5a5f" fill-opacity="0.16" stroke="#ff5a5f" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#ff8a7a" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BRUST</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Athlete in Push-up Position -->
+      <circle cx="364" cy="252" r="19" fill="#cbd5e1"/>
+      <!-- Straight Plank Torso & Legs -->
+      <path d="M116 364 L224 322 L338 272" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Foot planted on toes -->
+      <line x1="114" y1="364" x2="114" y2="378" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/>
+      <!-- Chest Glow -->
+      <ellipse cx="322" cy="288" rx="24" ry="14" transform="rotate(-22 322 288)" fill="#ff5a5f" fill-opacity="0.65" filter="url(#softGlow-liegestuetze)"/>
+      <!-- Arms pushing off floor -->
+      <path d="M328 282 L316 332 L334 374" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="324" y1="376" x2="352" y2="376" stroke="#ff5a5f" stroke-width="6" stroke-linecap="round"/>
+      <!-- Upward Push Arrow -->
+      <g stroke="#ff8a7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+        <line x1="398" y1="336" x2="398" y2="274"/>
+        <polyline points="403.5,283.5 398,274 392.5,283.5"/>
+      </g>
+</svg>

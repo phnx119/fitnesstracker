@@ -2,7 +2,7 @@ import { EXERCISE_PRESETS, normalizeSearchText } from '@/lib/exercisePresets';
 import Dexie, { type EntityTable } from 'dexie';
 
 // INCREMENT AFTER EVERY SCHEMA CHANGE
-const version = 16;
+const version = 17;
 
 // tableName: { rowName: defaultValue as type }
 // id is added automatically

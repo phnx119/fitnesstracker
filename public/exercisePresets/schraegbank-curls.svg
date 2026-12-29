@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-schraegbank-curls" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#181124"/>
+      <stop offset="100%" stop-color="#0e0a16"/>
+    </radialGradient>
+    <radialGradient id="glow-schraegbank-curls" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-schraegbank-curls" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8b4fe"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="metal-schraegbank-curls" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-schraegbank-curls" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-schraegbank-curls" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-schraegbank-curls)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-schraegbank-curls)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="92" height="30" rx="15" fill="#a855f7" fill-opacity="0.16" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="46" y="20" text-anchor="middle" fill="#d8b4fe" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BIZEPS</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Incline Bench -->
+      <line x1="150" y1="176" x2="230" y2="294" stroke="#475569" stroke-width="20" stroke-linecap="round"/>
+      <rect x="220" y="290" width="80" height="18" rx="7" fill="#475569"/>
+      <line x1="174" y1="226" x2="156" y2="380" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+      <line x1="274" y1="308" x2="274" y2="380" stroke="#334155" stroke-width="14"/>
+      <line x1="156" y1="366" x2="274" y2="366" stroke="#334155" stroke-width="10"/>
+      <!-- Athlete reclined on incline bench -->
+      <circle cx="176" cy="166" r="18" fill="#cbd5e1"/>
+      <path d="M188 190 L240 278" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round"/>
+      <path d="M242 280 L312 292 L322 372" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Biceps Glow -->
+      <ellipse cx="204" cy="242" rx="14" ry="20" transform="rotate(-12 204 242)" fill="#a855f7" fill-opacity="0.65" filter="url(#softGlow-schraegbank-curls)"/>
+      <!-- Upper arm hanging back behind torso, curling dumbbell forward/up -->
+      <path d="M198 202 L202 274 L264 252" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(274, 248) rotate(-22)">
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-24" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#a855f7" stroke-width="2"/>
+      <rect x="15" y="-12" width="9" height="24" rx="3" fill="#334155" stroke="#a855f7" stroke-width="2"/>
+    </g>
+      <g stroke="#d8b4fe" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M248 326 Q284 308 294 274"/>
+        <polyline points="296.8,283.5 294,274 287.2,281.2"/>
+      </g>
+</svg>

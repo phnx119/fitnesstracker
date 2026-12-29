@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-multipresse-kniebeugen" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0d1d17"/>
+      <stop offset="100%" stop-color="#08110e"/>
+    </radialGradient>
+    <radialGradient id="glow-multipresse-kniebeugen" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-multipresse-kniebeugen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="metal-multipresse-kniebeugen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-multipresse-kniebeugen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-multipresse-kniebeugen" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-multipresse-kniebeugen)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-multipresse-kniebeugen)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BEINE</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Smith Machine Guide Rails & Frame -->
+      <rect x="132" y="98" width="248" height="14" rx="4" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <rect x="138" y="112" width="12" height="268" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <rect x="362" y="112" width="12" height="268" fill="#334155" stroke="#64748b" stroke-width="2"/>
+      <!-- Vertical Guide Rods -->
+      <line x1="164" y1="112" x2="164" y2="380" stroke="#94a3b8" stroke-width="4"/>
+      <line x1="348" y1="112" x2="348" y2="380" stroke="#94a3b8" stroke-width="4"/>
+      <!-- Guided Barbell with Plates -->
+      <line x1="110" y1="194" x2="402" y2="194" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+      <rect x="154" y="182" width="20" height="24" rx="4" fill="#10b981"/>
+      <rect x="338" y="182" width="20" height="24" rx="4" fill="#10b981"/>
+      <rect x="116" y="168" width="16" height="52" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+      <rect x="380" y="168" width="16" height="52" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+      <!-- Squatting Athlete (Front/3-4 View) -->
+      <circle cx="256" cy="158" r="18" fill="#cbd5e1"/>
+      <path d="M232 190 L280 190 L274 268 L238 268 Z" fill="#e2e8f0"/>
+      <!-- Arms gripping bar -->
+      <path d="M234 194 L204 206 L196 194" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M278 194 L308 206 L316 194" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Squatting legs -->
+      <path d="M242 268 L206 300 L216 372" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M270 268 L306 300 L296 372" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Quad Glow -->
+      <ellipse cx="222" cy="292" rx="16" ry="22" transform="rotate(24 222 292)" fill="#10b981" fill-opacity="0.65" filter="url(#softGlow-multipresse-kniebeugen)"/>
+      <ellipse cx="290" cy="292" rx="16" ry="22" transform="rotate(-24 290 292)" fill="#10b981" fill-opacity="0.65" filter="url(#softGlow-multipresse-kniebeugen)"/>
+      <g stroke="#6ee7b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+        <line x1="422" y1="258" x2="422" y2="192"/>
+        <polyline points="427.5,201.5 422,192 416.5,201.5"/>
+      </g>
+</svg>

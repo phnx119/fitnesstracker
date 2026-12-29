@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-beinbeuger-sitzend" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0d1d17"/>
+      <stop offset="100%" stop-color="#08110e"/>
+    </radialGradient>
+    <radialGradient id="glow-beinbeuger-sitzend" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-beinbeuger-sitzend" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="metal-beinbeuger-sitzend" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="darkFrame-beinbeuger-sitzend" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="softGlow-beinbeuger-sitzend" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-beinbeuger-sitzend)"/>
+  <circle cx="256" cy="225" r="205" fill="url(#glow-beinbeuger-sitzend)"/>
+
+  <!-- Subtle gym grid accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="64" y1="380" x2="448" y2="380"/>
+    <line x1="128" y1="90" x2="128" y2="380"/>
+    <line x1="256" y1="90" x2="256" y2="380"/>
+    <line x1="384" y1="90" x2="384" y2="380"/>
+  </g>
+
+  <!-- Floor line -->
+  <line x1="56" y1="380" x2="456" y2="380" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Category Pill -->
+  <g transform="translate(24, 24)">
+    <rect width="81" height="30" rx="15" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="40.5" y="20" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">BEINE</text>
+  </g>
+
+  <!-- Exercise Illustration -->
+  
+      <!-- Seated Leg Curl Machine -->
+      <rect x="128" y="172" width="18" height="108" rx="7" fill="#475569"/>
+      <rect x="134" y="278" width="98" height="18" rx="7" fill="#475569"/>
+      <line x1="176" y1="296" x2="176" y2="380" stroke="#334155" stroke-width="14"/>
+      <g><rect x="78" y="228" width="44" height="94" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/><rect x="83" y="234" width="34" height="11" rx="2" fill="#475569"/><rect x="83" y="250" width="34" height="11" rx="2" fill="#475569"/><rect x="83" y="266" width="34" height="11" rx="2" fill="#475569"/><rect x="83" y="282" width="34" height="11" rx="2" fill="#475569"/><rect x="83" y="298" width="34" height="11" rx="2" fill="#475569"/></g>
+      <!-- Lap Hold-Down Pad -->
+      <rect x="206" y="246" width="38" height="14" rx="6" fill="#64748b"/>
+      <!-- Pivot + Lower Curl Roller Arm -->
+      <circle cx="240" cy="292" r="12" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="240" y1="292" x2="262" y2="354" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="262" cy="354" r="13" fill="#10b981"/>
+      <!-- Athlete seated curling lower legs underneath -->
+      <circle cx="172" cy="162" r="18" fill="#cbd5e1"/>
+      <path d="M168 188 L168 270" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round"/>
+      <path d="M172 270 L254 270 L246 350" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Hamstring Glow (underside of thigh) -->
+      <ellipse cx="214" cy="278" rx="28" ry="12" fill="#10b981" fill-opacity="0.68" filter="url(#softGlow-beinbeuger-sitzend)"/>
+      <g stroke="#6ee7b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M352 294 Q346 340 294 358"/>
+        <polyline points="301.2,349.8 294,358 304.5,359.8"/>
+      </g>
+</svg>
