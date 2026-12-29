@@ -2,8 +2,8 @@
 
 import { MachineListSkeleton } from '@/components/Skeletons';
 import { dbInstance, Row } from '@/database/db';
-import { DashboardCustomize, Settings } from '@mui/icons-material';
-import { IconButton, Typography } from '@mui/material';
+import { Add, DashboardCustomize, Settings } from '@mui/icons-material';
+import { Button, IconButton, Stack, Typography } from '@mui/material';
 import { useLiveQuery } from 'dexie-react-hooks';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -26,7 +26,9 @@ async function getPlanMachines(planId: number): Promise<Row<'Machine'>[]> {
 
     const machineMap = new Map(machines.map((m) => [m.id, m]));
     return planMachines
-        .sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0))
+        .sort(
+            (a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0) || a.id - b.id,
+        )
         .map((pm) => machineMap.get(pm.machineId))
         .filter((m): m is Row<'Machine'> => m !== undefined);
 }
@@ -62,13 +64,13 @@ export default function PlanDetailClient() {
                 hasValidId ? (
                     <>
                         <Link href={`/training/plan/addMachine?id=${planId}`}>
-                            <IconButton>
+                            <IconButton aria-label="Übungen und Reihenfolge bearbeiten">
                                 <DashboardCustomize />
                             </IconButton>
                         </Link>
 
                         <Link href={`/training/plan/settings?id=${planId}`}>
-                            <IconButton>
+                            <IconButton aria-label="Planeinstellungen">
                                 <Settings />
                             </IconButton>
                         </Link>
@@ -83,9 +85,30 @@ export default function PlanDetailClient() {
                     Plan nicht gefunden.
                 </Typography>
             ) : machines.length === 0 ? (
-                <Typography color="text.secondary" sx={{ p: 2 }}>
-                    Noch keine Übungen in diesem Plan.
-                </Typography>
+                <Stack
+                    sx={{
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        textAlign: 'center',
+                        p: 4,
+                        gap: 1.5,
+                    }}
+                >
+                    <Typography color="text.secondary">
+                        Noch keine Übungen in diesem Plan.
+                    </Typography>
+                    {hasValidId && (
+                        <Button
+                            component={Link}
+                            href={`/training/plan/addMachine?id=${planId}`}
+                            variant="contained"
+                            size="small"
+                            startIcon={<Add />}
+                        >
+                            Übungen hinzufügen
+                        </Button>
+                    )}
+                </Stack>
             ) : (
                 <MachineList machines={machines} onClick={handleMachineClick} />
             )}

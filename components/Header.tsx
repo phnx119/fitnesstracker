@@ -39,11 +39,17 @@ export default function Header({
                 {children}
 
                 {showHome ? (
-                    <IconButton onClick={() => router.push('/home')}>
+                    <IconButton
+                        aria-label="Startseite"
+                        onClick={() => router.push('/home')}
+                    >
                         <Home />
                     </IconButton>
                 ) : (
-                    <IconButton onClick={() => router.back()}>
+                    <IconButton
+                        aria-label="Zurück"
+                        onClick={() => router.back()}
+                    >
                         <Close />
                     </IconButton>
                 )}

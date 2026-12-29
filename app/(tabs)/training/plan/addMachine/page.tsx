@@ -9,9 +9,9 @@ export default function AddMachinePage() {
         <Suspense
             fallback={
                 <>
-                    <Header title="Select Machines" />
+                    <Header title="Übungen" />
                     <Stack
-                        sx={{ p: 1, flex: 1, minHeight: 0, overflow: 'auto' }}
+                        sx={{ p: 1.5, flex: 1, minHeight: 0, overflow: 'auto' }}
                     >
                         <MachineListSkeleton />
                     </Stack>

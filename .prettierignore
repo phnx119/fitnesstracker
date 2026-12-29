@@ -9,3 +9,6 @@ public/sw.js.map
 public/swe-worker-*.js
 public/swe-worker-*.js.map
 *.min.js
+test-results
+playwright-report
+blob-report

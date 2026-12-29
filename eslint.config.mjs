@@ -37,6 +37,8 @@ const eslintConfig = defineConfig([
         'public/sw.js',
         'public/sw.js.map',
         'public/swe-worker-*',
+        'playwright-report/**',
+        'test-results/**',
     ]),
     // Must be last to disable formatting rules that conflict with Prettier
     eslintConfigPrettier,

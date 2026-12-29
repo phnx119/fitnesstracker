@@ -26,8 +26,8 @@ export default function CreateMachine() {
         </>
     );
 
-    function createPlan() {
-        dbInstance.WorkoutPlan.add({
+    async function createPlan() {
+        await dbInstance.WorkoutPlan.add({
             name: planName,
             imageBlob: undefined,
             lastUsed: undefined,
